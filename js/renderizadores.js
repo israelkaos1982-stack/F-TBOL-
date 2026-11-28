@@ -2843,6 +2843,7 @@
   function calcularLiga1RefStatsHumanos(datos, equiposHumanos, compKeyEsperado) {
     compKeyEsperado = compKeyEsperado || "liga";
     var acumulado = { pichichi: {}, mvp: {}, amarillas: {}, rojas: {}, zamora: {} };
+    var iaVsHumanos = {};
 
     function sumar(bucket, nombre, equipo, equipoId, n) {
       if (!n) return;
@@ -2883,6 +2884,18 @@
 
       partidos.forEach(function (p) {
         var oponenteId = p.local === e.id ? p.visitante : p.local;
+        // v544: partidos de cada rival IA contra humanos (para sumar sus PJ
+        // y los goles encajados de su portero a la línea del texto).
+        if (p.resultado && !_esIdHumano(oponenteId)) {
+          var _rivE = buscarEquipoPorId(oponenteId, datos);
+          var nomRival = _rivE ? _rivE.nombre : String(oponenteId || "");
+          var kR = _normNombre(nomRival);
+          if (kR) {
+            var r0 = iaVsHumanos[kR] || (iaVsHumanos[kR] = { nombre: nomRival, id: oponenteId, pj: 0, enc: 0 });
+            r0.pj++;
+            r0.enc += p.local === e.id ? p.resultado.golesLocal : p.resultado.golesVisitante;
+          }
+        }
         (p.jug || []).forEach(function (fila) {
           if (!fila.j) return;
           if (fila.e === e.id) {
@@ -2923,6 +2936,7 @@
     Object.keys(acumulado).forEach(function (k) {
       salida[k] = Object.keys(acumulado[k]).map(function (id) { return acumulado[k][id]; });
     });
+    salida._iaVsHumanos = iaVsHumanos;
     return salida;
   }
 
@@ -3064,6 +3078,34 @@
   // ordenada por la media de menor a mayor. Acepta el texto «Jugador ·
   // Equipo · Goles recib. · PJ · Coef.» y también el antiguo «Nombre -
   // Equipo 0.90» (solo la media: los goles se deducen con los PJ si los hay).
+  // v544: una línea IA del texto pegado solo trae sus partidos IA vs IA. Si
+  // el texto NO trae a los humanos (tabla incompleta), a cada IA que jugó
+  // contra un humano se le suman esos partidos: PJ en todas las categorías
+  // y, en Zamora, también los goles que encajó (así cuadra con la
+  // clasificación: Villarreal 20+3 = 23 PJ y 17+10 = 27 goles en contra).
+  function _ajustarFilasIAVsHumanos(filas, iaMap, categoria) {
+    if (!iaMap) return filas;
+    var claves = Object.keys(iaMap);
+    if (!claves.length) return filas;
+    (filas || []).forEach(function (f) {
+      if (f.equipoId && _esIdHumano(f.equipoId)) return;
+      if (!f.equipo) return;
+      var hit = iaMap[_normNombre(f.equipo)];
+      if (!hit) {
+        for (var i = 0; i < claves.length; i++) {
+          if (_liga1RefNombresCoinciden(f.equipo, iaMap[claves[i]].nombre)) { hit = iaMap[claves[i]]; break; }
+        }
+      }
+      if (!hit) return;
+      delete f._iaIdVsHumano; // sus PJ contra humanos se suman aquí (una sola vez)
+      if (categoria === "zamora") f.cantidad = (Number(f.cantidad) || 0) + hit.enc;
+      if (typeof f.pj === "number" && f.pj > 0) {
+        f.pj += hit.pj;
+        f.coef = Math.round(((Number(f.cantidad) || 0) / f.pj) * 100) / 100;
+      }
+    });
+    return filas;
+  }
   function _zamoraOrdenar(filas) {
     (filas || []).forEach(function (f) {
       if (f._zamoraOk) return;
@@ -3211,11 +3253,13 @@
   function calcularLiga1RefStatsCombinado(datos, categoria) {
     var meta = LIGA1REF_STATS.filter(function (s) { return s.key === categoria; })[0];
     var texto = window.Estado ? window.Estado.obtenerLiga1RefStatTexto(categoria) : "";
+    var _stH1 = calcularLiga1RefStatsHumanos(datos);
+    var _txtCl1 = window.Estado ? window.Estado.obtenerLiga1RefTexto() : "";
     var filas = _fusionarStatFilasConOverride(
       _filtrarLineasClubesActasReales(parsearLiga1RefStatTexto(texto), datos),
-      _autoSegunTexto(calcularLiga1RefStatsHumanos(datos)[categoria] || [],
-        window.Estado ? window.Estado.obtenerLiga1RefTexto() : "", _liga1RefEquiposHumanos(datos))
+      _autoSegunTexto(_stH1[categoria] || [], _txtCl1, _liga1RefEquiposHumanos(datos))
     );
+    if (!_textoTraeHumanos(parsearLiga1RefTexto(_txtCl1), _liga1RefEquiposHumanos(datos))) _ajustarFilasIAVsHumanos(filas, _stH1._iaVsHumanos, categoria);
     if (categoria === "zamora") return _zamoraOrdenar(_statFilasConPJ(filas, "liga", datos, "1ref"));
 
     filas.sort(function (a, b) {
@@ -4064,6 +4108,9 @@
           _autoSegunTexto(statsHumanos[categoria] || [], window.Estado ? window.Estado.obtenerLigaExtraTexto(ligaId) : "",
             _equiposHumanosEnDivisionExtra(ligaId, datos)))
       : parsearLiga1RefStatTexto(texto);
+    if (statsHumanos && !_textoTraeHumanos(parsearLiga1RefTexto(window.Estado ? window.Estado.obtenerLigaExtraTexto(ligaId) : ""), _equiposHumanosEnDivisionExtra(ligaId, datos))) {
+      _ajustarFilasIAVsHumanos(filas, statsHumanos._iaVsHumanos, categoria);
+    }
     if (categoria === "zamora") return _zamoraOrdenar(_statFilasConPJ(filas, "liga", datos, ligaId));
     filas.sort(function (a, b) {
       var diff = meta && meta.asc ? a.cantidad - b.cantidad : b.cantidad - a.cantidad;

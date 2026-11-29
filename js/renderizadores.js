@@ -8944,7 +8944,7 @@
       caja.className = "ronda-caja";
       caja.setAttribute("data-key", m.key);
       var rep = /^rep(\d+)$/.exec(m.key);
-      caja.textContent = _RONDA_CORTA_PES6[m.key] || (rep ? "REP. " + rep[1] : m.label);
+      caja.textContent = m.corto || _RONDA_CORTA_PES6[m.key] || (rep ? "REP. " + rep[1] : m.label);
       caja.title = m.label;
       tira.appendChild(caja);
     });
@@ -12178,8 +12178,8 @@
   // Las 4 rondas de eliminatorias, en orden: Octavos → Final (16 selecciones: los 11 primeros
   // de grupo + los 5 mejores segundos), todo a ida y vuelta.
   var ROADEUROCOPA_PLAYOFF_RONDAS = [
-    { key: "rep6", label: "Repesca · 6 vs 6" },
-    { key: "rep3", label: "Repesca · 3 vs 3" }
+    { key: "rep6", label: "1ª Ronda · 6 vs 6", corto: "1ª RONDA" },
+    { key: "rep3", label: "2ª Ronda · 3 vs 3", corto: "2ª RONDA" }
   ];
 
   // Las SELECCIONES de los clubes humanos (Francia, Inglaterra, Noruega, España,
@@ -12451,9 +12451,9 @@
       '<button type="button" class="liga-tab-box liga-tab-box--nations-grupos' +
       (_roadeurocopaTabActual === "grupos" ? " liga-tab-box--activa" : "") +
       '" data-accion="roadeurocopa-tab-ir" data-tab="grupos" data-club-id="' + (idClubActivo || "") + '">🔵 Grupos</button>' +
-      (_nationsDivActual() !== "oro" ? "" : '<button type="button" class="liga-tab-box liga-tab-box--nations-playoffs' +
+      ('<button type="button" class="liga-tab-box liga-tab-box--nations-playoffs' +
       (_roadeurocopaTabActual === "playoffs" ? " liga-tab-box--activa" : "") +
-      '" data-accion="roadeurocopa-tab-ir" data-tab="playoffs" data-club-id="' + (idClubActivo || "") + '"><span class="tab-cq"><span class="tab-largo">🟣 Eliminatorias</span><span class="tab-corto">🟣 Elim.</span></span></button>') +
+      '" data-accion="roadeurocopa-tab-ir" data-tab="playoffs" data-club-id="' + (idClubActivo || "") + '"><span class="tab-cq"><span class="tab-largo">🟨 Repesca</span><span class="tab-corto">🟨 Repesca</span></span></button>') +
       '<button type="button" class="liga-tab-box liga-tab-box--nations-humanos' +
       (_roadeurocopaTabActual === "humanos" ? " liga-tab-box--activa" : "") +
       '" data-accion="roadeurocopa-tab-ir" data-tab="humanos" data-club-id="' + (idClubActivo || "") + '">👥️ Humanos</button>' +
@@ -12630,7 +12630,7 @@
     _cajasRondasPES6(contenedor, ROADEUROCOPA_PLAYOFF_RONDAS, "ROADEUROCOPA", idClubActivo);
 
     contenedor.insertAdjacentHTML("beforeend", _leyendaDetailsHTML(
-      '<div class="liga1ref-leyenda-grid"><span>Ida y vuelta — marcador AGREGADO</span><span>Cada ronda se pega en texto por separado — los cruces de un club humano se auto-computan</span></div>'
+      '<div class="liga1ref-leyenda-grid"><span>🟨 Repesca: los 11 mejores terceros + el mejor cuarto</span><span>Ida y vuelta, gol fuera de casa vale doble · mejor clasificado vs peor</span><span>1ª Ronda 6 vs 6 → 2ª Ronda 3 vs 3</span><span>🏆 Los 3 ganadores van a la Eurocopa (22 + 3 = 25)</span></div>'
     ));
 
     _roadeurocopaAppendStatsGrid(contenedor, idClubActivo);
@@ -24699,6 +24699,8 @@
       if (_normNombre(rondas[i].label) === h || rondas[i].key === h) return rondas[i].key;
     }
     // 2) sinónimos comunes (de lo más concreto a lo más general)
+    var mVs = /\b(\d+)\s*(?:vs|v|-)\s*(\d+)\b/.exec(h);
+    if (mVs && mVs[1] === mVs[2] && hay("rep" + mVs[1])) return "rep" + mVs[1];
     if (/dieciseis|1\s*\/\s*16/.test(h)) return hay("dieciseisavos") || hay("r32");
     if (/octavos|1\s*\/\s*8\b/.test(h)) return hay("octavos");
     if (/cuartos|1\s*\/\s*4\b/.test(h)) return hay("cuartos");

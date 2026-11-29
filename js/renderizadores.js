@@ -20528,7 +20528,20 @@
     // (Nations, Road Eurocopa/Mundial/América/África/Asia, Eurocopa, Mundial).
     if (_SEL_COMPS_GRUPOS[key] && !/dieciseisavos|octavos|cuartos|semi|\bfinal\b|repesca|play-?offs?/.test(_normNombre(partido.ronda || ""))) {
       var _fs = [];
-      _SEL_COMPS_GRUPOS[key](datos).forEach(function (g, gi) {
+      var _gruposSel;
+      if (key === "nations" && window.Estado && window.Estado.obtenerNationsDivision) {
+        // v546: la Nations se calcula con la división del humano del partido
+        // (Inglaterra en Plata), no con la que esté abierta en pantalla.
+        var _divP = null;
+        [local, visitante].some(function (eq) { _divP = eq && _nationsDivDeHumano(eq); return !!_divP; });
+        if (!_divP) { var _mDiv = /\b(oro|plata|bronce)\b/.exec(_normNombre((partido.ronda || "") + " " + (partido.competicion || ""))); _divP = _mDiv ? _mDiv[1] : null; }
+        var _origDiv = window.Estado.obtenerNationsDivision();
+        if (_divP && window.Estado.fijarNationsDivision) window.Estado.fijarNationsDivision(_divP, true);
+        try { _gruposSel = calcularNationsGrupos(datos); } finally { if (window.Estado.fijarNationsDivision) window.Estado.fijarNationsDivision(_origDiv, true); }
+      } else {
+        _gruposSel = _SEL_COMPS_GRUPOS[key](datos);
+      }
+      _gruposSel.forEach(function (g, gi) {
         (g.filas || []).forEach(function (f) {
           _fs.push({ equipoId: f.equipoId, nombre: f.nombre, pts: f.pts, pj: f.pj, pe: f.pe, pp: f.pp, gf: f.gf, gc: f.gc, grupo: g.nombre || ("g" + gi) });
         });

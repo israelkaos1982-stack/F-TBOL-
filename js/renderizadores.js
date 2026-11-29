@@ -60,7 +60,24 @@
   function _waAppDeEsteMovil() {
     try { return localStorage.getItem(_WA_APP_KEY) === "business" ? "business" : "normal"; } catch (e) { return "normal"; }
   }
+  // v545: destino de WhatsApp PROPIO por club (petición usuario): el PSG
+  // comparte sus capturas en "Be here Now!".
+  var WHATSAPP_DESTINO_POR_CLUB = {
+    psg: "https://wa.me/message/662SXYOK2J4TK1"
+  };
   function _urlGrupoWhatsapp() {
+    try {
+      var _mgr = window._idManagerActivo;
+      var _club = _mgr ? (_idClubDeEquipoId(_mgr) || _mgr) : null;
+      var _dest = _club && WHATSAPP_DESTINO_POR_CLUB[_club];
+      if (_dest) {
+        if (/Android/i.test(navigator.userAgent || "")) {
+          return "intent://" + _dest.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=" +
+            _WA_PAQUETES[_waAppDeEsteMovil()] + ";S.browser_fallback_url=" + encodeURIComponent(_dest) + ";end";
+        }
+        return _dest;
+      }
+    } catch (e) {}
     try {
       if (/Android/i.test(navigator.userAgent || "")) {
         return WHATSAPP_GRUPO_LIGA_INTENT.replace("package=com.whatsapp;", "package=" + _WA_PAQUETES[_waAppDeEsteMovil()] + ";");
@@ -25164,6 +25181,7 @@
     // el propio js/acta.js) — un único punto de verdad, nada duplicado.
     capturarYCompartirPreviaWhatsapp: _capturarYCompartirPreviaWhatsapp,
     renderizarAdminWhatsapp: renderizarAdminWhatsapp,
+    urlGrupoWhatsapp: _urlGrupoWhatsapp,
     whatsappGrupoLigaUrl: WHATSAPP_GRUPO_LIGA_URL
   };
 })();

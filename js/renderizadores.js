@@ -400,13 +400,13 @@
     // v549 — 3 fases como en la vida real (temporada agosto → mayo):
     //  · Inicio (0-25 %, ago-oct): VERANO, casi siempre sol.
     //  · Mitad (25-75 %, nov-mar): INVIERNO, mucha más lluvia; la nieve solo
-    //    en pleno invierno (35-65 %, dic-feb), 1-2 partidos por temporada.
+    //    en pleno invierno (40-58 %, dic-ene), 1-2 partidos por temporada.
     //  · Final (75-100 %, abr-may): VERANO (primavera), sol con algo de lluvia.
     var estacion = (progreso <= 0.25 || progreso > 0.75) ? "VERANO" : "INVIERNO";
     var probs;
     if (progreso <= 0.25) probs = [90, 10, 0];
     else if (progreso > 0.75) probs = [78, 22, 0];
-    else if (progreso >= 0.35 && progreso <= 0.65) probs = [50, 42, 8];
+    else if (progreso >= 0.40 && progreso <= 0.58) probs = [50, 40, 10];
     else probs = [58, 42, 0];
     var clima = _climaSorteo(probs, roll);
     return { estacion: estacion, clima: clima, icono: CLIMA_ICONO[clima], label: CLIMA_LABEL[clima] };
@@ -493,10 +493,16 @@
           var Lr = buscarEquipoPorId(ref.local, dts) || { id: ref.local, nombre: "" };
           var Vr = buscarEquipoPorId(ref.visitante, dts) || { id: ref.visitante, nombre: "" };
           var filasR = _filasClasificacionDePartido(ref, dts, Lr, Vr) || [];
-          if (filasR.length >= 4) porClasif = 2 * (filasR.length - 1);
+          // v550: equipos ÚNICOS (una fila duplicada inflaba las jornadas y
+          // la Jornada 25 de 38 caía en pleno invierno).
+          var unicos = {};
+          filasR.forEach(function (f) { var kk = f.equipoId || _normNombre(f.nombre); if (kk) unicos[kk] = true; });
+          var nEq = Object.keys(unicos).length;
+          if (nEq >= 4) porClasif = 2 * (nEq - 1);
         } catch (eC) { porClasif = 0; }
-        var tablaTotal = porClasif || TOTAL_JORNADAS_POR_LIGA[ref.liga] || 38;
-        return { j: _jornadaNumClima(ref), total: Math.max(total, tablaTotal, _jornadaNumClima(ref)) };
+        var esEa = ref.liga === "LIGA_EA_SPORTS" || _normNombre(ref.competicion || "").indexOf("ea sports") !== -1;
+        var tablaTotal = esEa ? 38 : (porClasif || 38);
+        return { j: _jornadaNumClima(ref), total: Math.max(tablaTotal, _jornadaNumClima(ref)) };
       }
     } catch (e) {}
     return null;

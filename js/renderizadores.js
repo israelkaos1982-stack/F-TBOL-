@@ -402,11 +402,13 @@
     //  · Mitad (25-75 %, nov-mar): INVIERNO, mucha más lluvia; la nieve solo
     //    en pleno invierno (40-58 %, dic-ene), 1-2 partidos por temporada.
     //  · Final (75-100 %, abr-may): VERANO (primavera), sol con algo de lluvia.
-    var estacion = (progreso <= 0.25 || progreso > 0.75) ? "VERANO" : "INVIERNO";
+    // v551 (petición usuario): el invierno es SOLO la primera vuelta de la
+    // Liga — Liga de 38: verano J1-9, invierno J10-19, verano desde la J20.
+    var estacion = (progreso <= 0.25 || progreso > 0.5) ? "VERANO" : "INVIERNO";
     var probs;
     if (progreso <= 0.25) probs = [90, 10, 0];
-    else if (progreso > 0.75) probs = [78, 22, 0];
-    else if (progreso >= 0.40 && progreso <= 0.58) probs = [50, 40, 10];
+    else if (progreso > 0.5) probs = [80, 20, 0];
+    else if (progreso >= 0.33 && progreso <= 0.45) probs = [50, 40, 10];
     else probs = [58, 42, 0];
     var clima = _climaSorteo(probs, roll);
     return { estacion: estacion, clima: clima, icono: CLIMA_ICONO[clima], label: CLIMA_LABEL[clima] };
@@ -546,7 +548,7 @@
         }
       }
     }
-    var estacionFinal = (progreso <= 0.25 || progreso > 0.75) ? "VERANO" : "INVIERNO";
+    var estacionFinal = (progreso <= 0.25 || progreso > 0.5) ? "VERANO" : "INVIERNO";
 
     // FINAL o sede neutral: 95 % sol / 5 % lluvia, sin mirar al local.
     var compKey = _resolverCompKeyBalon(partido.competicion);

@@ -24802,6 +24802,14 @@
     if (!l || /\d/.test(l)) return null;
     var n = _normNombre(l);
     if (/^#\s*jugador/.test(n)) return null;
+    // v554: solo es encabezado si lleva el emoji de la estadística o si la
+    // línea ES el nombre de la estadística («ZAMORA · Copa del Rey»). Antes
+    // «Zamora CF pasa directo» abría la sección Zamora y se tragaba el resto
+    // de la ronda (y desordenaba las estadísticas).
+    var conEmoji = /⚽|⭐|🟨|🟥|🧤/.test(l);
+    var soloNombre = /^(trofeo\s+)?(goleadores|pichichi|mvp|tarjetas\s+amarillas|tarjetas\s+rojas|t\.?\s*amarillas|t\.?\s*rojas|amarillas|rojas|zamora|porteria(s)?\s+imbatida(s)?|imbatidas)\b/.test(n) &&
+      !/pasa directo|\bvs\b|✅|\b(cf|fc|cd|ud|sd|club|ad)\b/.test(n);
+    if (!conEmoji && !soloNombre) return null;
     if (/goleador|pichichi|⚽/.test(n)) return "pichichi";
     if (/amarilla|🟨/.test(n)) return "amarillas";
     if (/\broja|🟥/.test(n)) return "rojas";

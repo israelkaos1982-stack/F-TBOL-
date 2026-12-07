@@ -281,18 +281,57 @@
     return obtenerEstadioDelEquipo(local);
   }
 
-  // v536: estadio REAL de equipos IA concretos (sin estadioId), por nombre.
-  var _ESTADIO_IA_POR_NOMBRE = {
-    "inter": "giuseppe-meazza", "inter de milan": "giuseppe-meazza", "inter milan": "giuseppe-meazza",
-    "internazionale": "giuseppe-meazza", "fc internazionale": "giuseppe-meazza", "fc internazionale milano": "giuseppe-meazza"
-  };
+  // v553: cada estadio REAL de eFootball es de SU club (Old Trafford solo el
+  // Manchester United, Emirates solo el Arsenal…). Un equipo IA sin estadio
+  // propio juega SIEMPRE en un estadio genérico (Sports Park, Burg Stadion…),
+  // más grande cuanto más poder tiene — nunca en el estadio de otro club.
+  var _ESTADIO_PROPIETARIO = [
+    { id: "old-trafford", re: /^(manchester united|man united|man utd|manchester utd)( fc)?$/ },
+    { id: "emirates-stadium", re: /^(arsenal|arsenal fc)$/ },
+    { id: "san-siro", re: /^(ac )?milan( ac)?$/ },
+    { id: "giuseppe-meazza", re: /^(fc )?(inter|internazionale)( de milan| milan| milano)?$/ },
+    { id: "signal-iduna-park", re: /(borussia )?dortmund|^bvb/ },
+    { id: "spotify-camp-nou", re: /^(fc )?barcelona$|^barca$/ },
+    { id: "johan-cruijff-arena", re: /^(afc )?ajax( amsterdam)?$/ },
+    { id: "la-bombonera", re: /boca juniors|^boca$/ },
+    { id: "mas-monumental", re: /river plate|^river$/ },
+    { id: "morumbis", re: /sao paulo/ },
+    { id: "neo-quimica-arena", re: /corinthians/ },
+    { id: "estadio-beira-rio", re: /^(sc )?internacional( porto alegre)?$/ },
+    { id: "estadio-akron", re: /guadalajara|chivas/ },
+    { id: "estadio-banorte", re: /club america|^america$|^mexico$/ },
+    { id: "olimpico-universitario", re: /pumas|unam/ },
+    { id: "stadio-olimpico", re: /^(as )?roma$|lazio|^italia$/ },
+    { id: "saitama-2002", re: /urawa/ },
+    { id: "new-balance-arena", re: /atalanta/ },
+    { id: "estadio-urbano-caldeira", re: /^santos( fc)?$/ },
+    { id: "wembley", re: /^inglaterra$|^england$/ }
+  ];
+  var _ESTADIOS_CON_DUENO = {};
+  _ESTADIO_PROPIETARIO.forEach(function (x) { _ESTADIOS_CON_DUENO[x.id] = true; });
+  function _estadioPropioPorNombre(nombre) {
+    var n = _normNombre(nombre || "").replace(/[.]/g, "").replace(/\s+/g, " ").trim();
+    if (!n) return null;
+    for (var i = 0; i < _ESTADIO_PROPIETARIO.length; i++) if (_ESTADIO_PROPIETARIO[i].re.test(n)) return _ESTADIO_PROPIETARIO[i].id;
+    return null;
+  }
+  function _estadioGenericoPorPoder(valoracionPoder) {
+    var lista = (_estadiosLista || []).filter(function (e) { return !_ESTADIOS_CON_DUENO[e.id]; });
+    if (!lista.length) return obtenerEstadioCorrelativoAjustado(valoracionPoder);
+    lista = lista.slice().sort(function (a, b) { return (a.capacidad || 0) - (b.capacidad || 0); });
+    var poder = Number(valoracionPoder);
+    if (isNaN(poder)) poder = PODER_MIN;
+    poder = Math.max(PODER_MIN, Math.min(PODER_MAX, poder));
+    var idx = Math.round((poder - PODER_MIN) / (PODER_MAX - PODER_MIN) * (lista.length - 1));
+    return lista[Math.max(0, Math.min(lista.length - 1, idx))];
+  }
   function obtenerEstadioDelEquipo(equipo) {
-    var idFijo = equipo && (equipo.estadioId || _ESTADIO_IA_POR_NOMBRE[_normNombre(equipo.nombre).replace(/[.]/g, "")]);
+    var idFijo = equipo && (equipo.estadioId || _estadioPropioPorNombre(equipo.nombre));
     if (idFijo && _estadiosLista && _estadiosLista.length) {
       var fijo = _estadiosLista.find(function (e) { return e.id === idFijo; });
       if (fijo) return fijo;
     }
-    return obtenerEstadioCorrelativoAjustado(equipo ? equipo.valoracionPoder : null);
+    return _estadioGenericoPorPoder(equipo ? equipo.valoracionPoder : null);
   }
 
   // ============================================================

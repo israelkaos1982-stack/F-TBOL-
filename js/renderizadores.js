@@ -407,7 +407,7 @@
     var estacion = (progreso <= 0.25 || progreso > 0.5) ? "VERANO" : "INVIERNO";
     var probs;
     if (progreso <= 0.25) probs = [90, 10, 0];
-    else if (progreso > 0.5) probs = [80, 20, 0];
+    else if (progreso > 0.5) probs = [85, 15, 0];
     else if (progreso >= 0.33 && progreso <= 0.45) probs = [50, 40, 10];
     else probs = [58, 42, 0];
     var clima = _climaSorteo(probs, roll);
@@ -558,7 +558,30 @@
       var climaN = _climaSorteo([95, 5, 0], _rollDeterminista(seed));
       return { estacion: estacionFinal, clima: climaN, icono: CLIMA_ICONO[climaN], label: CLIMA_LABEL[climaN] };
     }
-    return calcularClimaDinamicoPartido(progreso * 1000, 1000, seed, "templado");
+    // v552: partidos HUMANO vs HUMANO → siempre ☀️ (petición usuario).
+    try {
+      if (_ultimoContexto && _ultimoContexto.datos &&
+          _esClubHumano(partido.local, _ultimoContexto.datos) && _esClubHumano(partido.visitante, _ultimoContexto.datos)) {
+        return { estacion: estacionFinal, clima: "sol", icono: CLIMA_ICONO.sol, label: CLIMA_LABEL.sol };
+      }
+    } catch (eH) {}
+    var res = calcularClimaDinamicoPartido(progreso * 1000, 1000, seed, "templado");
+    // v552: en VERANO nunca 2 jornadas SEGUIDAS con lluvia: si la jornada
+    // anterior de esta misma competición ya llovió, esta sale con sol.
+    if (res.estacion === "VERANO" && res.clima === "lluvia" && jornadaNum > 1) {
+      var totalJ = _esLigaClima(partido) ? (refLiga && refLiga.j === jornadaNum ? refLiga.total : totalLiga) : 0;
+      var baseClave = compKeyClima + "|" + (_esLigaClima(partido) ? (partido.liga || "") : "") + "|J";
+      var progDe = function (j) { return totalJ ? j / totalJ : progreso; };
+      var llueveFinal = function (j) {
+        if (j < 1) return false;
+        var pj = progDe(j);
+        var r = calcularClimaDinamicoPartido(pj * 1000, 1000, "clima|" + baseClave + j, "templado");
+        if (r.estacion !== "VERANO" || r.clima !== "lluvia") return false;
+        return !llueveFinal(j - 1);
+      };
+      if (llueveFinal(jornadaNum - 1)) res = { estacion: res.estacion, clima: "sol", icono: CLIMA_ICONO.sol, label: CLIMA_LABEL.sol };
+    }
+    return res;
   }
 
   // Regla especial de balones: nieve -> fuerza el balón de alta visibilidad,

@@ -428,25 +428,69 @@
     var m = /(\d+)\s*[ªaº]?\s*jornada|jornada\s*(\d+)|^j\s*(\d+)\b/.exec(_normNombre(p.ronda || ""));
     return m ? Number(m[1] || m[2] || m[3]) : 0;
   }
+  // v548: ¿es un partido de LIGA (cualquier división: Liga EA, Hypermotion,
+  // 1ª/2ª REF, Ligue 1, Premier…)? Antes solo contaba el compKey "liga" y las
+  // jornadas de Hypermotion/REF no marcaban la estación.
+  function _esLigaClima(p) {
+    var k = _resolverCompKeyBalon(p.competicion);
+    if (k === "liga" || k === "hypermotion" || k === "2ref" || k === "1ref" || k === "easports") return true;
+    var n = _normNombre(p.competicion || "");
+    return LIGA_NAV_ORDEN.some(function (id) { return id === n || _compKeyEsperadoParaDivision(id) === n; });
+  }
+  // Calendario COMPLETO del humano del partido (club + su selección), para
+  // que los partidos de selección también sigan la estación de la Liga.
+  function _calendariosClima(partido) {
+    var ctx = _ultimoContexto; if (!ctx || !ctx.datos) return [];
+    var hum = _humanosIdsSet || {};
+    var vistos = {}, out = [];
+    [partido.local, partido.visitante].forEach(function (id) {
+      if (!(hum[id] || _esIdSeleccionHumana(id))) return;
+      var club = _idClubDeEquipoId(id) || id;
+      if (vistos[club]) return; vistos[club] = true;
+      try { out.push(_partidosOrdenadosDelClub(club, ctx.datos, true)); } catch (e) {}
+      if (club !== id && !vistos[id]) { vistos[id] = true; try { out.push(_partidosOrdenadosDelClub(id, ctx.datos, false)); } catch (e2) {} }
+    });
+    return out;
+  }
+  // { j, total } de la jornada de Liga que marca la estación de `partido`:
+  // la suya propia si es de Liga, o la de Liga más cercana en el calendario.
+  // `total` = jornadas que tiene ESA liga en el calendario (no un 38 fijo).
   function _jornadaLigaCercanaClima(partido) {
     try {
-      var ctx = _ultimoContexto; if (!ctx || !ctx.datos) return 0;
-      var hum = _humanosIdsSet || {};
-      var cands = [partido.local, partido.visitante].filter(function (id) { return hum[id] || _esIdSeleccionHumana(id); });
-      for (var i = 0; i < cands.length; i++) {
-        var lista = _partidosOrdenadosDelClub(cands[i], ctx.datos, false);
+      var listas = _calendariosClima(partido);
+      for (var i = 0; i < listas.length; i++) {
+        var lista = listas[i];
         var idx = -1;
-        for (var k = 0; k < lista.length; k++) { if (lista[k].id === partido.id) { idx = k; break; } }
+        for (var k = 0; k < lista.length; k++) { if (String(lista[k].id) === String(partido.id)) { idx = k; break; } }
         if (idx === -1) continue;
-        for (var d = 1; d < lista.length; d++) {
+        var ref = null;
+        if (_esLigaClima(lista[idx]) && _jornadaNumClima(lista[idx])) ref = lista[idx];
+        for (var d = 1; !ref && d < lista.length; d++) {
           var prev = lista[idx - d], next = lista[idx + d];
-          if (prev && _resolverCompKeyBalon(prev.competicion) === "liga" && _jornadaNumClima(prev)) return _jornadaNumClima(prev);
-          if (next && _resolverCompKeyBalon(next.competicion) === "liga" && _jornadaNumClima(next)) return _jornadaNumClima(next);
+          if (prev && _esLigaClima(prev) && _jornadaNumClima(prev)) ref = prev;
+          else if (next && _esLigaClima(next) && _jornadaNumClima(next)) ref = next;
           if (!prev && !next) break;
         }
+        if (!ref) continue;
+        var kRef = _resolverCompKeyBalon(ref.competicion);
+        var total = 0;
+        lista.forEach(function (q) {
+          if (_esLigaClima(q) && _resolverCompKeyBalon(q.competicion) === kRef) total = Math.max(total, _jornadaNumClima(q));
+        });
+        // Jornadas de ESA liga = 2 × (equipos − 1), sacado de su clasificación.
+        var porClasif = 0;
+        try {
+          var dts = _ultimoContexto.datos;
+          var Lr = buscarEquipoPorId(ref.local, dts) || { id: ref.local, nombre: "" };
+          var Vr = buscarEquipoPorId(ref.visitante, dts) || { id: ref.visitante, nombre: "" };
+          var filasR = _filasClasificacionDePartido(ref, dts, Lr, Vr) || [];
+          if (filasR.length >= 4) porClasif = 2 * (filasR.length - 1);
+        } catch (eC) { porClasif = 0; }
+        var tablaTotal = porClasif || TOTAL_JORNADAS_POR_LIGA[ref.liga] || 38;
+        return { j: _jornadaNumClima(ref), total: Math.max(total, tablaTotal, _jornadaNumClima(ref)) };
       }
     } catch (e) {}
-    return 0;
+    return null;
   }
   function calcularClimaParaPartido(partido, totalJornadasLiga, fechaInicioMs, fechaFinMs, local, visitante) {
     // Superliga: condición FIJA de la competición — siempre ☀️.
@@ -459,7 +503,7 @@
     // del equipo local (eso hacía que un club tuviera nieve y el resto sol).
     var compKeyClima = _resolverCompKeyBalon(partido.competicion) || String(partido.competicion || "");
     var jornadaNum = _jornadaNumClima(partido);
-    var claveJornada = compKeyClima + "|" + (compKeyClima === "liga" ? (partido.liga || "") : "") + "|" +
+    var claveJornada = compKeyClima + "|" + (_esLigaClima(partido) ? (partido.liga || "") : "") + "|" +
       (jornadaNum ? "J" + jornadaNum : _normNombre(partido.ronda || ""));
     var seed = "clima|" + claveJornada;
 
@@ -469,13 +513,13 @@
     // Liga J10 en invierno → el siguiente partido de copa/Europa también).
     var totalLiga = Number(totalJornadasLiga) || 38;
     var progreso;
-    if (compKeyClima === "liga" && jornadaNum) {
+    var refLiga = _jornadaLigaCercanaClima(partido);
+    if (refLiga) {
+      progreso = refLiga.j / refLiga.total;
+    } else if (_esLigaClima(partido) && jornadaNum) {
       progreso = jornadaNum / totalLiga;
     } else {
-      var jLigaCerca = _jornadaLigaCercanaClima(partido);
-      if (jLigaCerca) {
-        progreso = jLigaCerca / totalLiga;
-      } else {
+      {
         var ordInfo = _ordenClimaDePartido(partido);
         if (ordInfo) {
           progreso = (ordInfo.orden + 1) / ordInfo.total;

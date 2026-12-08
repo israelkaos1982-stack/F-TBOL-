@@ -15,7 +15,7 @@
     rivalesReales: "data/rivales_reales.json",
     titulos: "data/titulos.json",
     seleccionesIA: "data/selecciones_ia.json", // 3.5 KB: nivel + colores de las selecciones IA
-    aliasIA: "data/alias_ia.json" // v441: alias eFootball de los equipos IA de las 44 ligas europeas
+    aliasIA: "data/alias_ia.json?v=555" // v441: alias eFootball de los equipos IA de las 44 ligas europeas
   };
 
   // Rango de valoracionPoder (correlativo con data/estadios.json) por liga —

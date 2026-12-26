@@ -14,8 +14,8 @@ Reglas fijas: MODO PAPEL, stake fijo 4 € (2.5 % de 157 €) · HA solo en paso
 Gana solo con cuota < 2.05 · Score suelo 66 · estadísticas solo con cuota real vista en Bet365 (K10 a) ·
 K1–K10 en la cabecera de cada texto · revisión cada 30 picks nuevos (K8).
 
-Picks del 26/12/2026 (pendientes de resultado):
-- 🟣 PICK DAY · Standard–Union SG · HA −1.0 Union SG @1.94 · Score 88 · Value +15.8 % · CMR 1.76
-- PICK normal ⚠️ FRÁGIL · Newcastle–Man City · Tarjetas Newcastle Más de 2.5 @1.80 · Score 70.05 · Value +6.8 % · CMR 1.77
+Picks del 26/12/2026 (resultados en tracker/recs.tsv):
+- 🟣 PICK DAY · Standard–Union SG · HA −1.0 Union SG @1.94 · Score 88 · Value +15.8 % · CMR 1.76 → ✅ 0-2 (jugado a 1.75)
+- PICK normal ⚠️ FRÁGIL · Newcastle–Man City · Tarjetas Newcastle Más de 2.5 @1.80 · Score 70.05 · Value +6.8 % · CMR 1.77 → ❌ 0 tarjetas
 
 tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores de cada versión.

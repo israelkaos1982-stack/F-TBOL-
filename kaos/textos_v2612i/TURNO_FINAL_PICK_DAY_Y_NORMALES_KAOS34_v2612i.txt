@@ -1,0 +1,233 @@
+💜 6 · TURNO FINAL · SOLO PICK DAY (TXT2-PD) · KAOS 34 · v26/12i
+📦 JUEGO KAOS 34 · v26/12i/2026 (usar SIEMPRE juntos, en este orden):
+  🔎 1 TURNO 1 · CRIBA → 🎯 2 TURNO 2 · TOP 6 → 🔬 3 TURNO 3 · TOP 2 → 🐳 4 LEAD · HOJA DE CUOTAS →
+  🏆 5 TURNO ÚNICO (TXT1) → 💜 6 TURNO FINAL (TXT2-PD) · base: 📘 0 KAOS 33 + reglas 🧬 KAOS 34. Todos v26/12i.
+  Herramientas reales en todos: StrikerAPI (principal) · Arena Rete · SportStatsAPI · Live Football API ·
+  Statz (si responde) · AccuWeather · búsqueda web. Si una no responde, se dice y se usa la siguiente.
+  Constantes: K_CAL 0.08 · Value +5 % (PICK DAY +7 %) · CMR = 1.05 ÷ p_cal (se recalibran cada 30 picks con el Tracker · KAOS 34).
+🧬 KAOS 34 · REGLAS NUEVAS (v26/12i) · MANDAN sobre cualquier regla anterior de este texto que las contradiga
+  Base: 148 picks del Tracker (05/11–26/12). Se levanta la congelación «sin cambios hasta el pick 30».
+  K1 🧭 LADO obligatorio en cada pick (en la línea 📐 y en el 🧾 REGISTRO): ¿quién tiene que cumplir?
+     A = el FUERTE (HA − del favorito, Gana/DNB del favorito, Ambos marcan: No, Under goles) · Tracker 74 %
+     B = el DÉBIL (HA + del débil, DO del débil, Gana/DNB del débil, Ambos marcan: Sí) · Tracker 47 %
+     C = Over goles · 71 %  ·  S = córners, tarjetas, remates, tiros a puerta, jugador · R = resto
+     Fuerte y débil = los del DifNivel (Fav / Débil). (v26/12e) Si Fav puntos ≠ Fav cuota (REGISTRO «Fav puntos =
+     Fav cuota NO»), el FUERTE es el favorito de la CUOTA (1X2 más baja) y el pick del otro equipo es lado B
+     (p. ej. 26/12: DNB Bournemouth @2.25 contra Tottenham favorito de cuota → lado B → veto K2).
+  K2 ⛔ VETO LADO B: un pick de lado B solo vale con cuota < 2.00 Y Score < 80.0. Si no → 🟤 NO PICK (K2).
+     Tracker: lado B dentro de la ventana 11-2 (+51 %) · fuera 3-14 (−67 %). Los avisos F1/F2 de v26/12c
+     dejan de ser informativos: ahora son este VETO. La REGLA 1 (C1, C3, C4) sigue igual.
+  K3 ✅ AMBOS MARCAN: SÍ se desbloquea (R51 deja de aplicarse) SOLO dentro de la ventana K2 y con
+     Score 66–79.9 · máx 1 por jornada · nunca con lluvia intensa · nunca como pata de combinada.
+     Tracker dentro de la ventana: 5-1. Fuera: 1-9.
+  K4 GANA: solo cuota < 2.05 (si no, su DNB). Gana HT con cuota < 2.05 también vale (Tracker 3-0).
+  K5 📊 ESTADÍSTICAS VUELVEN (córners, tarjetas, remates, tiros a puerta; equipo y partido; jugador):
+     a) Se ELIMINA el «⛔ BLOQUEADO POR MARGEN»: todas usan p_cal = mín(Score/100, p_mercado + 0.08,
+        topes), como el resto. Mercado de un solo lado: p_mercado = (1/cuota) ÷ 1.05.
+     b) FILTRO DE REALIDAD nuevo (Over córners y Over tarjetas, partido o equipo): vale CUALQUIERA de
+        estas fuentes, en este orden: (1) % de partidos de temporada por encima de la línea que trae la
+        hoja del Lead (claves PCT_*) · (2) FootyStats/FCStats por búsqueda web · (3) k/n de los últ10 de
+        cada equipo, escritos partido a partido (StrikerAPI / SportStatsAPI / búsqueda web).
+        Media ≥ 55 % (o ≥ 6/10). Solo si NO hay ninguna de las tres → NO APTO.
+     c) Umbral de Score: Tarjetas Más (total, equipo, HT) ≥ 66 · Córners Más ≥ 70 · Remates y tiros a
+        puerta Más (partido, equipo y jugador) ≥ 70. Rango 1.70–2.30 (jugador 1.70–2.25). Value ≥ +5 %.
+     d) Se ELIMINA el desempate «córners solo si saca ≥ 5 puntos de Score»: entre mercados del mismo
+        partido gana el de mayor PD (fórmula del TXT2-PD).
+     e) Siguen bloqueados: Menos córners (1-4 en el Tracker). Máx 2 picks de lado S por jornada,
+        máx 1 de tarjetas y máx 1 de remates/tiros. 1 pick por partido.
+     Tracker lado S con Score ≥ 66: 16-9. Tarjetas Más 6-1.
+  K6 SCORE: < 66 nunca es pick operable (Tracker 0-3). La etiqueta «⚠️ SCORE ALTO (≥80)» se elimina:
+     el Score ≥ 80 solo importa en lado B (K2).
+  K7 PICK DAY (TXT2-PD): requisitos de siempre + K2/K3/K5. BONUS del PD = +3 para lado A, lado C,
+     Tarjetas Más y bloque HT; 0 para el resto. Córners, remates y tiros SÍ pueden ser PICK DAY si pasan
+     todo (Score ≥ 70, Value ≥ +7 %).
+  K8 HONESTIDAD: estas reglas salen de mirar los mismos 148 picks (riesgo de sobreajuste). Se revisan
+     cada 30 picks nuevos con el Tracker; si una regla nueva pierde dinero en esos 30, se quita.
+  K9 📊 ESTADÍSTICAS SIN DATO DEL RIVAL O SIN H2H (v26/12f · petición de Israel 26/12):
+     a) TAR-EQ (tarjetas de un equipo) SIN B: si B (tarjetas que reciben los rivales del OTRO equipo) no aparece
+        tras buscar en ≥3 fuentes, B se DERIVA si se puede: tarjetas del partido en los partidos del otro equipo
+        − tarjetas propias de ese equipo (FCStats «Tarjetas amarillas del partido» − «del equipo»), marcado
+        «⚠️ B DERIVADO». Si tampoco se puede: TAR-EQ = (A + Árb) ÷ 2 − LÍNEA, marcado «⚠️ SIN B», y P1 se calcula
+        con esa cuenta (NO va al suelo). Solo si además falta el árbitro confirmado → P1 = suelo 5.
+     b) P3 EN ESTADÍSTICAS (córners, tarjetas, remates, tiros a puerta; de partido y de equipo): si no hay ≥3 H2H
+        con ESA estadística escrita tras buscarla en ≥2 fuentes nombradas, P3 = tramo C16 del % de partidos de
+        TEMPORADA por encima de la línea (equipo: el del equipo apostado · partido: media de los dos equipos),
+        marcado «⚠️ P3 PROXY TEMPORADA»: ≥60 % = 15 · 40–59 % = 9 · 20–39 % = 4 · <20 % = 0. Fuente nombrada
+        (FCStats, FootyStats, Sofascore…). Sin ese % → P3 = 0 como antes. No aplica a jugador (usa la matriz JP).
+     c) Riesgo reconocido: P2 (últ10) y P3 proxy (temporada) miden cosas parecidas. Se revisa con K8 a los
+        30 picks nuevos de lado S; si los picks que dependen de K9 pierden dinero, K9 se quita.
+  K10 🎯 TOP 6 → 🔬 TOP 2 (v26/12i · petición de Israel 26/12: «turno 1 criba · turno 2 top 6 · turno 3 top 2»).
+     La jornada se cierra en dos pasos: el 🎯 TURNO 2 · TOP 6 elige los 6 partidos con más opciones de pick
+     (lista limpia, como v24/12b) y el 🔬 TURNO 3 · TOP 2 coge ESOS 6 y deja 2 (+1 reserva). En esos 2 se busca
+     TODO (hoja de Gemini + estadísticas K9), así no se pierde tiempo en partidos que no van a dar pick.
+     No garantiza pick.
+     a) CUOTA REAL PRIMERO: una línea de tarjetas, córners o tiros (de equipo o de partido) que NO figure en
+        CASA_REAL es precio CALCULADO por el Lead y NO vale como cuota de pick. Solo vale la cuota vista en
+        Bet365 (captura de «Crear apuesta»), en rango 1.70–2.30. (26/12: hoja Más de 1.5 tarjetas Newcastle
+        @1.76 → Bet365 real 1.22.) Notación Bet365 en filas enteras: «Más de N tarjetas» = Más de N.5.
+     b) MARGEN RÁPIDO DE ESTADÍSTICAS (medias de temporada, solo para elegir los 2):
+        · Tarjetas de un equipo: amarillas/partido del equipo − línea ≥ +0.4 Y árbitro ≥ 4.0 amarillas/partido
+        · Tarjetas del partido: amarillas/partido A + B + 1 − línea ≥ +0.5 Y árbitro ≥ 4.5
+        · Córners del partido: (córners del partido de A + de B) ÷ 2 − línea ≥ +1.0
+     c) Para los 2 partidos Israel pasa: hoja de Gemini (🐳 4) de esos 2 + captura de Bet365 del mercado de
+        estadística + FCStats comparación (pestaña Tarjetas/Faltas, Otros = córners o Tiros) + Sofascore
+        alineaciones y clima. Últ10 partido a partido (Statz) y árbitro los busca el analista.
+  🚫 BET365 · HÁNDICAP ASIÁTICO SOLO EN PASOS DE 0.5 (v26/12b, regla fija de Israel): 0.0 · ±0.5 · ±1.0 · ±1.5 · ±2.0.
+     NO existen −0.25, −0.75, −1.25, +0.25, +0.75, +1.25…: ni se generan, ni se puntúan, ni pueden ser pick.
+     Equivalencias en Bet365: HA 0.0 = Empate no válido (DNB) · HA −0.5 = Gana · HA +0.5 = Doble oportunidad.
+     Si un análisis llega a una línea de cuarto, se evalúan sus dos vecinas reales (−0.25 → DNB y Gana) por separado.
+  🚫 GANA SOLO CON CUOTA < 2.05 (v26/12b · Tracker desde 07/12: Gana ≥ 2.05 = 2-6 · Gana < 2.05 = 7-1): si el Gana
+     del equipo elegido paga 2.05 o más, se sustituye por su Empate no válido (DNB), si está en rango y es APTO con su
+     propio Score y Value; si no, ese partido queda sin pick de ganador. No se pasa a HA −0.5 (es el mismo Gana).
+  💶 STAKE FIJO (v26/12b): cada pick operable (PICK DAY, PICK FILO o PICK) = el MISMO importe = 2.5 % BR
+     (banca 157 € → 4 € por pick). Prohibido subir o bajar por Score, etiqueta o racha. Los 🟤 NO PICK = 0 €.
+     Se registra y se juega EXACTAMENTE la línea y la cuota de la ficha; si Bet365 no la ofrece, el pick queda «no jugado».
+  Las referencias internas a versiones anteriores (v21/12, v24/12…) son el historial de cada regla, no otra versión.
+───────────────────────────────────────────────────────────────────
+💜 TURNO FINAL · KAOS 33 — SOLO PICK DAY (TXT2-PD) · 📄 MODO PAPEL
+Versión 26/12/2026 (v26/12) · sustituye al TXT2-PD v24/12 · va DESPUÉS del TURNO ÚNICO v26/12 (TXT1)
+Cambios v26/12i: además de los PICK DAY se listan los PICKS NORMALES operables (también se juegan, 4 €) · flujo Criba → TOP 6 → TOP 2. Cambios v26/12h (KAOS 34 · K10): TOP 2 en vez de TOP 6 (solo 2 partidos por jornada). Cambios v26/12g: criba K9 y cuota real de Bet365 obligatoria en estadísticas fuera de CASA_REAL. Cambios v26/12f (KAOS 34 · K9): tarjetas de equipo sin el dato del rival y P3 de estadísticas con % de temporada. Cambios v26/12e (KAOS 34): VETO lado B (N15), Ambos marcan: Sí solo en ventana, estadísticas desbloqueadas (umbral 70 córners/remates/tiros, 66 tarjetas), BONUS +3 para lado A, lado C, Tarjetas Más y HT; fuera la etiqueta SCORE ALTO.
+Cambios v26/12c: «🧭 lado A/B/C» al final del 📐 CONTROL PRO + avisos ⚠️ F1 (lado B y Score ≥ 80) y ⚠️ F2 (lado B y cuota ≥ 2.00), copiados del TXT1; solo informan, no cambian filtros, PD, orden ni stake.
+Cambios v26/12: 6.ª línea informativa «📐 CONTROL PRO» debajo de cada PICK DAY y 7.ª «⚠️ SCORE ALTO (≥80)» solo si el Score es ≥ 80 (ninguna cambia filtros, PD, orden ni stake) · v26/12b: filtros N13 (fuera las líneas de cuarto) y N14 (fuera Gana con cuota ≥ 2.05) + stake fijo 4 € + columna 📈 EV k=0.4 en el CONTROL PRO (solo informa).
+Cambios v24/12: filtro N12 🚫 LADOS OPUESTOS (si el lado contrario de la misma línea tiene Score ≥ umbral → fuera).
+Cambios v23/12: dos etiquetas según el 🛡️ COLCHÓN: 🟣 PICK DAY (sólido) y 🟡 PICK FILO (pasa todo, pero
+va al filo: colchón < +5 %) + línea «Más sólido» al cierre. No cambia requisitos, PD, orden ni stake.
+Cambios v21/12: umbral de Score del PICK DAY 70 → 66, también en los mercados flojos de N4 (KAOS 33 R56 · C29)
+· BONUS +3 del PD alineado con KAOS 33 R54 (Over goles, Tarjetas Over, bloque HT). Lo demás es v19/12 literal.
+───────────────────────────────────────────────────────────────────
+
+QUÉ HACE ESTE TURNO
+Israel pega los picks finales (FASE C) del TURNO ÚNICO de uno o varios bloques.
+Este turno entrega los PICK DAY del día (1, 2 o 3) y, debajo, los PICKS NORMALES operables (v26/12i).
+  · PICK NORMAL = pick operable del TURNO ÚNICO (etiqueta PICK, no 🟤 NO PICK) que pasa N1, N2, N5, N6, N8–N16
+    y la comprobación rápida, pero no llega a PICK DAY (p. ej. Value +5 % a +7 %, o FRÁGIL con Score < 70).
+    Se juega igual: mismo stake fijo 4 € (2.5 % BR). Máx 1 pick por partido y los topes de lado S de K5 e.
+  · No se listan NO PICK, REGLA 1, inventario, tablas ni resumen.
+  · Si ningún pick cumple PICK DAY: bloque «Hoy no hay PICK DAY» y, debajo, los normales si los hay.
+  · Todo en UNA respuesta, sin preguntas, consejos ni «paso siguiente».
+
+PROHIBIDO
+  · Recalcular Score, índices, Value, p_cal, CMR o la REGLA 1: se copian TAL CUAL.
+    (Única cuenta permitida: p_cal combi = producto de las p_cal de las patas, si no viene escrita;
+     y p_cal = (1 + Value) ÷ cuota si el pick no la trae.)
+  · Cambiar cuota, mercado, línea u hora. Añadir picks o mercados nuevos.
+  · Subir un pick por intuición.
+
+───────────────────────────────────────────────────────────────────
+PASO 1 · FILTRO (interno, NO se escribe)
+───────────────────────────────────────────────────────────────────
+Un pick queda FUERA si cumple cualquiera de estas:
+  N1 condicional (cuota «(mín.)») · N2 Value < +5 % o sin fórmula
+  N3 Score < umbral + 1 (FT/HT < 65 · mercados de umbral 62 < 63)
+  N4 mercado flojo sin Score ≥ 66 y Value ≥ +7 % (BTTS No, Más de 2.5 goles, Gana local / DNB local)
+     · en 66–69.9 además no FRÁGIL · Córners Más, Remates y Tiros a puerta: Score ≥ 70 y Value ≥ +7 % (KAOS 34)
+     · Under Córners siempre fuera · BTTS Sí fuera salvo ventana K3 (cuota < 2.00, Score 66–79.9)
+  N5 cuota fuera de rango · N6 comprobación rápida con problema (abajo)
+  N8 datos incompletos o no v17/12e ni v21/12 · N9 REGLA 1 (HA+ / DO del débil) · N10 fila ⚠️ INCOHERENTE
+  N11 cuota vista en Bet365 (si Israel la da) < CUOTA MÍNIMA REAL del pick
+       (en combinada: cuota de «Crear apuesta» < CMR combi)
+  N12 🚫 LADOS OPUESTOS (v24/12): el lado contrario de la MISMA línea (HA+ del rival, Over/Under,
+       Gana 1/Gana 2…) tiene Score ≥ su umbral en la ficha, aunque cayera por la REGLA 1 o por rango.
+       Si la línea «🟣 CANDIDATO PICK DAY» no trae el Score del lado contrario → fuera.
+  N13 🚫 LÍNEA DE CUARTO (v26/12b): hándicap asiático ±0.25, ±0.75, ±1.25… → fuera (no existe en Bet365).
+  N14 🚫 GANA CON CUOTA ≥ 2.05 (v26/12b): fuera (debía salir su DNB en el TXT1).
+  N15 ⛔ LADO B FUERA DE VENTANA (KAOS 34 · K2): lado B con cuota ≥ 2.00 o Score ≥ 80.0 → fuera.
+  N17 🔬 ESTADÍSTICA SIN CUOTA REAL (K10 a): tarjetas/córners/tiros cuya clave no está en CASA_REAL y sin cuota
+       vista de Bet365 → fuera.
+  N16 📊 MÁS DE 2 PICKS DE LADO S (KAOS 34 · K5 e): se quedan los 2 de mayor PD (máx 1 tarjetas, 1 remates/tiros).
+1 pick por partido: si un partido sale en 2 bloques, se queda el de MAYOR Score; empate → el más reciente.
+
+COMPROBACIÓN RÁPIDA (búsqueda real, solo para BAJAR): fecha/hora y que no haya empezado,
+baja nueva importante del equipo apostado, árbitro si es mercado de tarjetas, lluvia intensa
+en mercados de goles. Cualquier problema → fuera. No se escribe salvo en el pick que entra.
+
+───────────────────────────────────────────────────────────────────
+PASO 2 · REQUISITOS DE PICK DAY (todos)
+───────────────────────────────────────────────────────────────────
+  · Score ≥ 66 (en combinada, el Score de la base) (v21/12; antes 70)
+  · Tramo 66–69.9: además NO FRÁGIL (sensibilidad 0.05 ≥ +5 %). Un ⚠️ FRÁGIL solo
+    puede ser PICK DAY con Score ≥ 70. (v21/12)
+  · Value cal ≥ +7 % (en combinada, el de la base y el COMBI)
+  · Cuota DENTRO de 1.70–2.30 (en combinada, la cuota de la base)
+  · No condicional · comprobación rápida OK · no Remates/Tiros a puerta · no BTTS Sí · no Under Córners
+  · Goles (Over/Under, BTTS No): FGI split y FGI total al MISMO lado (si no viene escrito → fuera)
+  · Lado contrario de la misma línea con Score < su umbral (N12 · v24/12)
+  · Frágil SÍ puede ser PICK DAY solo con Score ≥ 70 (se copia ⚠️ FRÁGIL) (v21/12)
+
+───────────────────────────────────────────────────────────────────
+PASO 3 · ORDEN Y CUÁNTOS (1, 2 o 3)
+───────────────────────────────────────────────────────────────────
+  PD = Score + p_cal × 100 + BONUS
+     · En combinada, p_cal = p_cal COMBI (producto de las patas), nunca la de la base sola.
+     · BONUS +3 (KAOS 34 · K7): lado A (HA − del favorito, Gana/DNB del favorito, Ambos marcan: No,
+       Under goles), lado C (Over goles), Tarjetas Más (HT y FT, total o equipo) y bloque HT. Resto: 0.
+       Hasta v26/12c (KAOS 33 R54): solo Over goles, Tarjetas Over y bloque HT. Antes (hasta v19/12): Más córners, Menos tarjetas,
+       Menos de 2.5 y Gana / DNB visitante (simulación de 54 partidos, sustituida por C28).
+  · PICK DAY 1 = mayor PD.
+  · PICK DAY 2 y 3 (opcionales), en orden de PD, solo si:
+      a) cumplen todos los requisitos del PASO 2,
+      b) su PD está a ≤ 15 puntos del PICK DAY 1,
+      c) son de OTRO partido y OTRA liga que los PICK DAY ya elegidos,
+      d) máx 2 PICK DAY de la misma familia (ganador · goles · tarjetas · córners).
+  · Máximo 3. Si ninguno cumple: «Hoy no hay PICK DAY». No se fuerza nunca.
+  · Stake PLANO 🏷 2.5 % BR (PAPEL) cada uno, sin dinero real; nunca escalado por Score ni PD.
+
+  🛡️ ROBUSTEZ (v23/12) — cuánto aguanta cada PICK DAY si la probabilidad real es algo menor:
+     · COLCHÓN = el Value con p_mercado + 0.05, copiado de la línea «🟣 CANDIDATO PICK DAY» del TXT1
+       (o de la sensibilidad 0.05 de la ficha). Se copia, NO se recalcula.
+     · 🟣 PICK DAY: colchón ≥ +5 % (sólido).
+     · 🟡 PICK FILO: colchón < +5 % (⚠️ FRÁGIL: cumple todos los requisitos, pero va al filo;
+       una probabilidad real un poco menor le quita el Value). Si el colchón es negativo se
+       añade «🔴 sin colchón».
+     · El PICK FILO sigue siendo uno de los 1–3 elegidos, con el mismo stake y el mismo PD;
+       solo cambia la etiqueta para que se vea de un vistazo cuál es el frágil.
+     · Sin colchón escrito → «🛡️ SIN DATO».
+     · Si Israel da la cuota vista de Bet365, al lado: «cuota vista __ vs CMR __ → margen __».
+     · MÁS SÓLIDO = el de mayor colchón (empate → mayor Score). Solo informa: NO cambia el PD,
+       el orden, los requisitos ni quita ningún PICK DAY.
+
+───────────────────────────────────────────────────────────────────
+PASO 4 · SALIDA (lo ÚNICO que se escribe)
+───────────────────────────────────────────────────────────────────
+Cada PICK DAY en su propio bloque ```text con 7 líneas (copiadas del pick original):
+
+```text
+📄 MODO PAPEL · pick N/30 · sin dinero real
+🥇 PICK [N] · 🟣 PICK DAY   (o «· 🟡 PICK FILO» si el colchón es < +5 % · v23/12)
+⚽ [Local] vs [Visitante]
+🏆 [Liga] · 🕐 [HH:MM]
+📊 [Mercado]   (combinada: «[base] + [pata]»)
+💰 Cuota [X.XX] · 🏷 2.5 % BR (PAPEL)   (combinada: cuota de «Crear apuesta» o «(producto)»)
+✅ Score [Z] · 💎 Value [+X%]
+```
+N = correlativo desde el 07/12/2026 (Tracker / Israel); si no está, «__/30». Prohibido inventarlo.
+
+Debajo de cada bloque, fuera del código, solo estas 6 líneas:
+  🟣 PD = Score + p_cal×100 + BONUS = __ · [razón en 1 frase] (+ ⚠️ FRÁGIL si lo es)
+  🏠 línea real de la casa: SÍ/NO
+  🧾 REGISTRO · mercado [__] · línea [__] · cuota hoja [X.XX] · cuota vista [____] · p_cal [__]
+     · Value [__] · CMR [__] · DifNivel Fav [equipo] n · Débil [equipo] 0 · Fav puntos = Fav cuota SÍ/NO
+     · familia [__] · 🏷 2.5 % BR (PAPEL)
+  🎯 CUOTA MÍNIMA REAL __ = 1.05 ÷ p_cal (en combinada, la CMR combi)
+  🛡️ COLCHÓN __ % → 🟣 PICK DAY / 🟡 PICK FILO (+ 🔴 sin colchón si es < 0 %) (v23/12)
+  📐 CONTROL PRO (solo informa · v26/12): p_fair __ · p_modelo __ · w __ · p_final __ · EV_pro __ · cuota cierre ____ · CLV ____
+     · 📈 EV k=0.4: p_casa __ · p_nuestra = p_casa + 0.4 × (Score/100 − p_casa) = __ · EV = p_nuestra × cuota − 1 = __ % (copiado del TXT1; solo informa)
+     · 🧭 lado __ (A fuerte · B débil · C Over goles · S estadísticas · R resto; copiado del TXT1)
+
+➕ PICKS NORMALES (v26/12i) — debajo de los PICK DAY, cada uno en su bloque ```text (mismas 7 líneas,
+con «🥈 PICK [N] · PICK (normal)» y «⚠️ FRÁGIL» si lo es) y debajo solo 2 líneas:
+  🧾 REGISTRO · mercado [__] · línea [__] · cuota [X.XX] (vista/hoja) · p_cal [__] · Value [__] · CMR [__] · familia [__] · lado [__] · 4 €
+  🎯 CUOTA MÍNIMA REAL __ · por qué no es PICK DAY: [Value < +7 % / FRÁGIL con Score < 70 / cuota fuera 1.70–2.30 …]
+
+Cierre: tres líneas (v26/12i):
+  «🛡️ Más sólido hoy: PICK [N] · [mercado] · colchón __ %»   (con 1 solo PICK DAY: su semáforo)
+  «🎯 Picks de hoy: [N] · [lista corta: mercado @cuota, uno por pick, PICK DAY primero]»
+  «📊 En papel: N PICK DAY + M normales = __ picks × 2.5 % = __ % BR teórico · sin dinero real»
+
+Si no hay ningún PICK DAY, este bloque y, debajo, los PICKS NORMALES (si no hay ninguno de los dos, solo este bloque):
+```text
+📄 MODO PAPEL · sin dinero real
+🟤 Hoy no hay PICK DAY · [fecha]
+```
+
+FIN TURNO FINAL · SOLO PICK DAY · KAOS 34 · v26/12i

@@ -1,0 +1,42 @@
+📐 CONTROL PRO · columnas extra del Tracker (v26/12i · KAOS 34) · NO cambia ningún pick de KAOS 33
+Mide en paralelo cada pick. Cada 30 picks nuevos se compara y se revisan las reglas KAOS 34.
+
+COLUMNAS NUEVAS (una fila por pick)
+1) p_fair     = probabilidad sin margen de la casa, en dos lados:
+                p_fair = (1/c_apostada) ÷ (1/c_apostada + 1/c_contraria)
+                (método proporcional; Shin/potencia afina en cuotas > 2.50, no hace falta en 1.70–2.30)
+2) p_modelo   = probabilidad de un modelo OBJETIVO, no del Score:
+                · Goles O/U y BTTS: Poisson con λ_local = (GF local casa + GC visitante fuera) ÷ 2
+                  y λ_visit = (GF visitante fuera + GC local casa) ÷ 2 (mismos splits de la ficha).
+                · Resto de mercados: Score/100 marcado «⚠️ SCORE, NO CALIBRADO».
+3) w          = peso del modelo: 0.25 Premier, LaLiga, Champions · 0.35 Championship, otras ligas top ·
+                0.50 ligas menores, tarjetas, córners y jugadores.
+4) p_final    = w × p_modelo + (1 − w) × p_fair
+5) EV_pro     = p_final × cuota − 1
+6) Kelly 1/4  = ¼ × EV_pro ÷ (cuota − 1)   (solo informativo; en papel sigue el 2.5 % plano)
+7) c_cierre   = cuota de Bet365 del MISMO mercado justo antes del pitido (captura T−5 min)
+8) CLV        = c_apostada ÷ c_cierre_sin_margen − 1
+                (c_cierre_sin_margen = 1 ÷ p_fair calculada con las cuotas de cierre)
+9) Brier      = (p_final − resultado)²   resultado = 1 ganado · 0 perdido · fila fuera si nulo
+10) EV k=0.4  = p_nuestra × cuota − 1, con p_nuestra = p_casa + 0.4 × (Score/100 − p_casa)   (v26/12b)
+11) lado       = de quién depende que el pick gane (KAOS 34 · K1):
+                A = el FUERTE (HA − favorito, Gana/DNB favorito, Ambos marcan: No, Under goles)
+                B = el DÉBIL (HA + débil, DO débil, Gana/DNB débil, Ambos marcan: Sí)
+                C = Over goles · S = córners, tarjetas, remates, tiros, jugador · R = resto
+                (v26/12e) Si Fav puntos ≠ Fav cuota, fuerte = favorito de la cuota.
+12) regla KAOS 34 = la regla nueva que dejó entrar el pick (K3 Ambos marcan, K5 estadística) o «—».
+                Sirve para la revisión cada 30 picks: si las de una regla pierden, esa regla se quita.
+
+UMBRALES DE REFERENCIA DEL CONTROL (no deciden picks)
+· Cada 30 picks: ROI por lado (A/B/C/S/R) y por regla KAOS 34; la que pierda dinero se revisa o se quita.
+· EV_pro ≥ +2 % en goles, HA y 1X2/DNB de ligas top · ≥ +4 % en tarjetas, córners, remates y jugadores.
+· EV_pro > +12 % en Premier/Championship = revisar dato (lesión, rotación, error) antes de fiarse.
+· Al pick 30: CLV medio > 0 y Brier medio < 0.25 = señal de ventaja real aunque el ROI sea negativo.
+  Con 30 picks a cuota 2.00 la desviación típica es ±2.7 aciertos (±18 % de ROI): el ROI solo no prueba nada.
+
+EJEMPLO REAL · 26/12 · Club Brugge–Charleroi · Más de 3.5 goles @1.73 (pick 2 de la FASE C)
+· p_fair = 0.5780 ÷ (0.5780 + 0.5000) = 0.5362
+· Poisson: λ = (2.29 + 1.40)/2 + (2.00 + 0.71)/2 = 1.845 + 1.355 = 3.20 → P(4+ goles) = 0.3975
+· w = 0.35 → p_final = 0.35 × 0.3975 + 0.65 × 0.5362 = 0.4876 → EV_pro = −15.6 %
+· KAOS daba p_cal 0.6162 y Value +6.6 %. El control dice que el mercado ya pagaba de más.
+  (Poisson simple infravalora partidos muy abiertos; aun con w = 0.25, EV_pro = −13.2 %.)

@@ -1,0 +1,147 @@
+🔎 1 · TURNO 1 · CRIBA · KAOS 34 · v26/12i
+📦 JUEGO KAOS 34 · v26/12i/2026 (usar SIEMPRE juntos, en este orden):
+  🔎 1 TURNO 1 · CRIBA → 🎯 2 TURNO 2 · TOP 6 → 🔬 3 TURNO 3 · TOP 2 → 🐳 4 LEAD · HOJA DE CUOTAS →
+  🏆 5 TURNO ÚNICO (TXT1) → 💜 6 TURNO FINAL (TXT2-PD) · base: 📘 0 KAOS 33 + reglas 🧬 KAOS 34. Todos v26/12i.
+  Herramientas reales en todos: StrikerAPI (principal) · Arena Rete · SportStatsAPI · Live Football API ·
+  Statz (si responde) · AccuWeather · búsqueda web. Si una no responde, se dice y se usa la siguiente.
+  Constantes: K_CAL 0.08 · Value +5 % (PICK DAY +7 %) · CMR = 1.05 ÷ p_cal (se recalibran cada 30 picks con el Tracker · KAOS 34).
+🧬 KAOS 34 · REGLAS NUEVAS (v26/12i) · MANDAN sobre cualquier regla anterior de este texto que las contradiga
+  Base: 148 picks del Tracker (05/11–26/12). Se levanta la congelación «sin cambios hasta el pick 30».
+  K1 🧭 LADO obligatorio en cada pick (en la línea 📐 y en el 🧾 REGISTRO): ¿quién tiene que cumplir?
+     A = el FUERTE (HA − del favorito, Gana/DNB del favorito, Ambos marcan: No, Under goles) · Tracker 74 %
+     B = el DÉBIL (HA + del débil, DO del débil, Gana/DNB del débil, Ambos marcan: Sí) · Tracker 47 %
+     C = Over goles · 71 %  ·  S = córners, tarjetas, remates, tiros a puerta, jugador · R = resto
+     Fuerte y débil = los del DifNivel (Fav / Débil). (v26/12e) Si Fav puntos ≠ Fav cuota (REGISTRO «Fav puntos =
+     Fav cuota NO»), el FUERTE es el favorito de la CUOTA (1X2 más baja) y el pick del otro equipo es lado B
+     (p. ej. 26/12: DNB Bournemouth @2.25 contra Tottenham favorito de cuota → lado B → veto K2).
+  K2 ⛔ VETO LADO B: un pick de lado B solo vale con cuota < 2.00 Y Score < 80.0. Si no → 🟤 NO PICK (K2).
+     Tracker: lado B dentro de la ventana 11-2 (+51 %) · fuera 3-14 (−67 %). Los avisos F1/F2 de v26/12c
+     dejan de ser informativos: ahora son este VETO. La REGLA 1 (C1, C3, C4) sigue igual.
+  K3 ✅ AMBOS MARCAN: SÍ se desbloquea (R51 deja de aplicarse) SOLO dentro de la ventana K2 y con
+     Score 66–79.9 · máx 1 por jornada · nunca con lluvia intensa · nunca como pata de combinada.
+     Tracker dentro de la ventana: 5-1. Fuera: 1-9.
+  K4 GANA: solo cuota < 2.05 (si no, su DNB). Gana HT con cuota < 2.05 también vale (Tracker 3-0).
+  K5 📊 ESTADÍSTICAS VUELVEN (córners, tarjetas, remates, tiros a puerta; equipo y partido; jugador):
+     a) Se ELIMINA el «⛔ BLOQUEADO POR MARGEN»: todas usan p_cal = mín(Score/100, p_mercado + 0.08,
+        topes), como el resto. Mercado de un solo lado: p_mercado = (1/cuota) ÷ 1.05.
+     b) FILTRO DE REALIDAD nuevo (Over córners y Over tarjetas, partido o equipo): vale CUALQUIERA de
+        estas fuentes, en este orden: (1) % de partidos de temporada por encima de la línea que trae la
+        hoja del Lead (claves PCT_*) · (2) FootyStats/FCStats por búsqueda web · (3) k/n de los últ10 de
+        cada equipo, escritos partido a partido (StrikerAPI / SportStatsAPI / búsqueda web).
+        Media ≥ 55 % (o ≥ 6/10). Solo si NO hay ninguna de las tres → NO APTO.
+     c) Umbral de Score: Tarjetas Más (total, equipo, HT) ≥ 66 · Córners Más ≥ 70 · Remates y tiros a
+        puerta Más (partido, equipo y jugador) ≥ 70. Rango 1.70–2.30 (jugador 1.70–2.25). Value ≥ +5 %.
+     d) Se ELIMINA el desempate «córners solo si saca ≥ 5 puntos de Score»: entre mercados del mismo
+        partido gana el de mayor PD (fórmula del TXT2-PD).
+     e) Siguen bloqueados: Menos córners (1-4 en el Tracker). Máx 2 picks de lado S por jornada,
+        máx 1 de tarjetas y máx 1 de remates/tiros. 1 pick por partido.
+     Tracker lado S con Score ≥ 66: 16-9. Tarjetas Más 6-1.
+  K6 SCORE: < 66 nunca es pick operable (Tracker 0-3). La etiqueta «⚠️ SCORE ALTO (≥80)» se elimina:
+     el Score ≥ 80 solo importa en lado B (K2).
+  K7 PICK DAY (TXT2-PD): requisitos de siempre + K2/K3/K5. BONUS del PD = +3 para lado A, lado C,
+     Tarjetas Más y bloque HT; 0 para el resto. Córners, remates y tiros SÍ pueden ser PICK DAY si pasan
+     todo (Score ≥ 70, Value ≥ +7 %).
+  K8 HONESTIDAD: estas reglas salen de mirar los mismos 148 picks (riesgo de sobreajuste). Se revisan
+     cada 30 picks nuevos con el Tracker; si una regla nueva pierde dinero en esos 30, se quita.
+  K9 📊 ESTADÍSTICAS SIN DATO DEL RIVAL O SIN H2H (v26/12f · petición de Israel 26/12):
+     a) TAR-EQ (tarjetas de un equipo) SIN B: si B (tarjetas que reciben los rivales del OTRO equipo) no aparece
+        tras buscar en ≥3 fuentes, B se DERIVA si se puede: tarjetas del partido en los partidos del otro equipo
+        − tarjetas propias de ese equipo (FCStats «Tarjetas amarillas del partido» − «del equipo»), marcado
+        «⚠️ B DERIVADO». Si tampoco se puede: TAR-EQ = (A + Árb) ÷ 2 − LÍNEA, marcado «⚠️ SIN B», y P1 se calcula
+        con esa cuenta (NO va al suelo). Solo si además falta el árbitro confirmado → P1 = suelo 5.
+     b) P3 EN ESTADÍSTICAS (córners, tarjetas, remates, tiros a puerta; de partido y de equipo): si no hay ≥3 H2H
+        con ESA estadística escrita tras buscarla en ≥2 fuentes nombradas, P3 = tramo C16 del % de partidos de
+        TEMPORADA por encima de la línea (equipo: el del equipo apostado · partido: media de los dos equipos),
+        marcado «⚠️ P3 PROXY TEMPORADA»: ≥60 % = 15 · 40–59 % = 9 · 20–39 % = 4 · <20 % = 0. Fuente nombrada
+        (FCStats, FootyStats, Sofascore…). Sin ese % → P3 = 0 como antes. No aplica a jugador (usa la matriz JP).
+     c) Riesgo reconocido: P2 (últ10) y P3 proxy (temporada) miden cosas parecidas. Se revisa con K8 a los
+        30 picks nuevos de lado S; si los picks que dependen de K9 pierden dinero, K9 se quita.
+  K10 🎯 TOP 6 → 🔬 TOP 2 (v26/12i · petición de Israel 26/12: «turno 1 criba · turno 2 top 6 · turno 3 top 2»).
+     La jornada se cierra en dos pasos: el 🎯 TURNO 2 · TOP 6 elige los 6 partidos con más opciones de pick
+     (lista limpia, como v24/12b) y el 🔬 TURNO 3 · TOP 2 coge ESOS 6 y deja 2 (+1 reserva). En esos 2 se busca
+     TODO (hoja de Gemini + estadísticas K9), así no se pierde tiempo en partidos que no van a dar pick.
+     No garantiza pick.
+     a) CUOTA REAL PRIMERO: una línea de tarjetas, córners o tiros (de equipo o de partido) que NO figure en
+        CASA_REAL es precio CALCULADO por el Lead y NO vale como cuota de pick. Solo vale la cuota vista en
+        Bet365 (captura de «Crear apuesta»), en rango 1.70–2.30. (26/12: hoja Más de 1.5 tarjetas Newcastle
+        @1.76 → Bet365 real 1.22.) Notación Bet365 en filas enteras: «Más de N tarjetas» = Más de N.5.
+     b) MARGEN RÁPIDO DE ESTADÍSTICAS (medias de temporada, solo para elegir los 2):
+        · Tarjetas de un equipo: amarillas/partido del equipo − línea ≥ +0.4 Y árbitro ≥ 4.0 amarillas/partido
+        · Tarjetas del partido: amarillas/partido A + B + 1 − línea ≥ +0.5 Y árbitro ≥ 4.5
+        · Córners del partido: (córners del partido de A + de B) ÷ 2 − línea ≥ +1.0
+     c) Para los 2 partidos Israel pasa: hoja de Gemini (🐳 4) de esos 2 + captura de Bet365 del mercado de
+        estadística + FCStats comparación (pestaña Tarjetas/Faltas, Otros = córners o Tiros) + Sofascore
+        alineaciones y clima. Últ10 partido a partido (Statz) y árbitro los busca el analista.
+  🚫 BET365 · HÁNDICAP ASIÁTICO SOLO EN PASOS DE 0.5 (v26/12b, regla fija de Israel): 0.0 · ±0.5 · ±1.0 · ±1.5 · ±2.0.
+     NO existen −0.25, −0.75, −1.25, +0.25, +0.75, +1.25…: ni se generan, ni se puntúan, ni pueden ser pick.
+     Equivalencias en Bet365: HA 0.0 = Empate no válido (DNB) · HA −0.5 = Gana · HA +0.5 = Doble oportunidad.
+     Si un análisis llega a una línea de cuarto, se evalúan sus dos vecinas reales (−0.25 → DNB y Gana) por separado.
+  🚫 GANA SOLO CON CUOTA < 2.05 (v26/12b · Tracker desde 07/12: Gana ≥ 2.05 = 2-6 · Gana < 2.05 = 7-1): si el Gana
+     del equipo elegido paga 2.05 o más, se sustituye por su Empate no válido (DNB), si está en rango y es APTO con su
+     propio Score y Value; si no, ese partido queda sin pick de ganador. No se pasa a HA −0.5 (es el mismo Gana).
+  💶 STAKE FIJO (v26/12b): cada pick operable (PICK DAY, PICK FILO o PICK) = el MISMO importe = 2.5 % BR
+     (banca 157 € → 4 € por pick). Prohibido subir o bajar por Score, etiqueta o racha. Los 🟤 NO PICK = 0 €.
+     Se registra y se juega EXACTAMENTE la línea y la cuota de la ficha; si Bet365 no la ofrece, el pick queda «no jugado».
+  Las referencias internas a versiones anteriores (v21/12, v24/12…) son el historial de cada regla, no otra versión.
+───────────────────────────────────────────────────────────────────
+TURNO 1 - CRIBA DE PARTIDOS DEL DIA - KAOS 33 (v26/12)
+Cambios v26/12: solo coherencia con el juego v26/12 (mismas herramientas en los 4 turnos). Reglas de la criba SIN CAMBIOS.
+Solo lista partidos. No analices, no puntues, no propongas picks, sin cuotas.
+Cambios v24/12b: dos niveles de liga — B1 (datos completos) y B2 (datos parciales: clasificacion, resultados y H2H por SportStatsAPI, el resto por busqueda web). Se listan las dos; B2 lleva la marca «· B2». Asi el TURNO 2 siempre tiene con que hacer el TOP 6, tambien los dias sin ligas grandes. Prioridad si hay mas de 100. La lista entera va al TURNO 2 · TOP 6 (v26/12i).
+
+FUENTES (si una falla, pasa a la siguiente sin parar)
+A. FUENTE BASE: https://futboltotal.futbol/AAAA-MM-DD (cambia por la fecha de hoy). Lista todos los partidos del dia con su estado. Sus horas van en ET: sumar 6 h para hora peninsular; esa pagina mezcla horas en secciones distintas, asi que verifica cada una con las franjas de C. Si no abre, usa FotMob o BeSoccer. Pinnacle solo si puedes abrirlo. Si un resumen da menos de 50 partidos, abre cada competicion directamente.
+B1. LIGAS CON DATOS COMPLETOS (v24/12b). Tienen estadisticas de temporada (GF/GC casa y fuera, corners, tarjetas, remates) en StrikerAPI o Arena Rete. Que una liga no sea «de las grandes» no importa: Arabia Saudi esta aqui y por eso salio Al-Ahli–Al-Nassr. Recorre UNA POR UNA y marca su estado:
+Inglaterra: Premier, Championship, League One, League Two, FA Cup, EFL Cup.
+España: LaLiga, Segunda, Copa del Rey.
+Italia: Serie A, Serie B, Serie C (los 3 grupos), Coppa Italia.
+Alemania: Bundesliga, 2. Bundesliga, DFB-Pokal.
+Francia: Ligue 1, Ligue 2.
+Paises Bajos: Eredivisie, Eerste Divisie.
+Portugal: Primeira Liga.
+Belgica: Jupiler Pro League.
+Escocia: Premiership, Championship.
+Turquia: Super Lig.
+Grecia: Super League.
+Austria: Bundesliga.
+Dinamarca: Superliga.
+Suecia: Allsvenskan.
+Noruega: Eliteserien.
+UEFA: Champions, Europa, Conference (y sus previas).
+America: MLS, USL Championship, Liga MX, Brasileirao A y B, Argentina 1a, Colombia, Peru, Ecuador, Libertadores, Sudamericana.
+Asia/Oceania: Arabia Saudi, Japon J1, A-League.
+Selecciones: Mundial, Eurocopa, Copa America, Nations League, clasificatorios (UEFA, CONMEBOL, CONCACAF, AFC, CAF), Copa Africa, Copa de Oro.
+COPAS de B1: si LOS DOS equipos juegan en una liga B1, cuenta como B1. Si solo uno (p. ej. Copa de Turquia Gaziantep–Balikesirspor, Copa del Rey con un rival de 1a RFEF), se lista como B2.
+B2. LIGAS CON DATOS PARCIALES (v24/12b) — se listan con la marca «· B2». Solo 1a division (y 2a de los paises de B1). Datos: clasificacion, resultados y H2H por SportStatsAPI; corners, tarjetas y bajas por busqueda web. Lista: 3. Liga, 2a de Portugal, Belgica, Turquia, Grecia, Dinamarca, Suecia y Noruega, Suiza, Polonia, Rep. Checa, Eslovaquia, Croacia, Serbia, Eslovenia, Chipre, Israel, Rumania, Bulgaria, Hungria, Ucrania, Albania, Finlandia, Islandia, Irlanda, Gales, Egipto, Marruecos, Argelia, Tunez, Sudafrica, Emiratos, Qatar, Kuwait, Iran, Irak, Jordania, Japon J2, Corea, China, Tailandia, Indonesia, Australia (copa), Chile, Uruguay, Paraguay, Bolivia, Venezuela, Costa Rica, Liga Expansion. Copas nacionales de estos paises solo si los dos equipos son de 1a.
+FUERA SIEMPRE (no se listan): Rusia y Bielorrusia, 3a division o inferior, Saudi Division 1 y 2, filiales, sub-23 y menores, femenino, amistosos.
+C. Contraste de hora, fecha y local/visitante: Soccerway, AiScore, Sofascore, BeSoccer, BBC, ESPN.
+CONVERSION A HORA PENINSULAR (Madrid):
+ - Desde UTC: sumar 1 h en horario de invierno (ultimo domingo de octubre a ultimo domingo de marzo) y 2 h en horario de verano.
+ - Desde ET (Nueva York): sumar 6 h casi todo el año (solo 5 h las 2-3 semanas de marzo y la semana de finales de octubre/principios de noviembre en que EE. UU. y Europa no han cambiado a la vez).
+ - Desde hora de Reino Unido/Portugal: sumar 1 h siempre.
+Comprueba franjas: LaLiga 14:00/16:15/18:30/21:00; Eredivisie 12:15/14:30/16:45/20:00; Premier 13:30/16:00/18:30/21:00 (hora UK + 1); Serie A 12:30/15:00/18:00/20:45; Bundesliga 15:30/17:30/19:30; Ligue 1 15:00/17:15/20:45. Si no encajan, recalcula. Flashscore y ESPN (JS) solo para confirmar un partido, nunca como listado.
+
+REGLAS
+- Solo partidos de HOY en hora peninsular. Maximo 100.
+- Si hay mas de 100 (v24/12b), entran por este orden de prioridad hasta llegar a 100; el resto va a "Fuera por cupo":
+   1) Champions, Europa, Conference y selecciones oficiales.
+   2) LaLiga y Segunda, Premier y Championship, Serie A y B, Bundesliga y 2. Bundesliga, Ligue 1 y 2.
+   3) Eredivisie, Portugal, Belgica, Escocia, Turquia, Grecia, Austria, Dinamarca, Suecia, Noruega, League One y Two, Eerste Divisie, Serie C.
+   4) Resto de B1 (America, Asia, copas).
+   5) B2 (primero 1as divisiones con mas mercado: Suiza, Polonia, Chequia, Croacia, Egipto, Marruecos, Emiratos, Chile, Uruguay...).
+- Excluye los finalizados, los ya empezados y los que empiezan en menos de 30 min. Un partido a las 00:00 o despues es del dia siguiente.
+- Orden estricto de menor a mayor hora DENTRO de cada bloque (B1 y B2). Antes de responder, comprueba que cada hora sea igual o mayor que la anterior.
+- Incluir: las competiciones de B1 y B2 (v24/12b). Las de B2 SIEMPRE con la marca «· B2» al final de la linea.
+- Excluir: Rusia y Bielorrusia, amistosos y pretemporada, por debajo de 2a division nacional (filiales, reservas, Primera Federacion), femenino, sub-19, sub-21, juvenil, futsal, playa, fecha no verificada.
+- No rellenes ni inventes ligas ni partidos. No cierres sin marcar todas las competiciones de B1. De B2 basta con listar las que tengan partido hoy.
+- Cada competicion tiene UN solo estado: PENDIENTE (tiene partidos por jugar y esos partidos DEBEN estar en la lista), JUGADO (todos sus partidos de hoy ya terminaron o empezaron), SIN PARTIDO HOY, o NO REVISADA (no abriste su pagina de hoy). Nunca marques "sin partido" por no haber encontrado nada ni repitas una liga en dos estados.
+- Antes de responder, comprueba en una segunda fuente las ligas de America y Asia de B1 marcadas "Sin partidos": suelen jugar de noche y es donde mas se pierden partidos.
+
+SALIDA EXACTA
+Primero todos los B1 y despues todos los B2, cada bloque en orden de hora. Grupos de 8 con encabezado **1-8**, **9-16**, ... hasta **97-100**. Una linea por partido:
+N. HH:MM | Local vs Visitante (Liga)   ← si es B2: N. HH:MM | Local vs Visitante (Liga) · B2
+Despues, solo estas lineas:
+COBERTURA: N partidos (B1: n · B2: n) (hora de consulta HH:MM).
+COMPETICIONES REVISADAS: X de Y. Pendientes: [liga (n)]. Jugado: [ligas]. Sin partido hoy: [ligas]. No revisadas: [ligas]. No cargaron: [fuente: error]. Fuera por cupo: [liga (n)].
+Fuentes que fallaron: [cuales y por que].
+No escribas nada mas, ni antes ni despues. Prohibido: indices, Scores, cuotas, value, stake, mercados, motivos o comentarios.

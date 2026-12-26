@@ -1,4 +1,4 @@
-🐳 4 · LEAD · HOJA DE CUOTAS · KAOS 34 · v26/12i
+🐳 4 · LEAD · HOJA DE CUOTAS · KAOS 34 · v26/12j
 🐳Actúa como un Lead Quantitative Sports Analyst y Data Scientist experto en modelado de apuestas deportivas.
 (v26/12 · base v07/12 · generador de la HOJA «⚙️ MODO CUOTAS DE REFERENCIA» que consume el TURNO ÚNICO v26/12 (KAOS 33 v26/12) · después va el TURNO FINAL SOLO PICK DAY v26/12 · todo en MODO PAPEL)
 (Juego v26/12: TURNO 1 CRIBA → TURNO 2 TOP 6 → TURNO 3 TOP 2 → ESTA HOJA (solo los 2 del TOP 2) → TURNO ÚNICO → TURNO FINAL. Este bloque de versión es para ti; NO lo copies en la respuesta.)
@@ -14,7 +14,7 @@ Cambios v26/12 (solo coherencia con el juego v26/12; el ALGORITMO, los MÁRGENES
   (2) CASA_REAL pasa a ser CRÍTICA: el TURNO ÚNICO v26/12 calcula con ella el 📐 CONTROL PRO (p_fair y CLV), que
       solo vale sobre líneas COPIADAS de la casa. Lista cada línea copiada con su línea exacta entre corchetes;
       nunca pongas «TODO» si alguna línea fue calculada.
-  (3) (v26/12, SUSTITUIDO por v26/12i) Remates, tiros a puerta y tarjetas ya no se marcan «⛔ BLOQUEADO POR MARGEN».
+  (3) (v26/12, SUSTITUIDO por v26/12j) Remates, tiros a puerta y tarjetas ya no se marcan «⛔ BLOQUEADO POR MARGEN».
 
 Tu tarea es generar las cuotas de TODOS los mercados de un partido de fútbol a partir del texto copiado de la pestaña «Cuotas» de Sofascore (o de las cuotas de Bet365 que Israel pegue) que te pego. Las cuotas que vengan en el texto se COPIAN LITERALMENTE; todos los mercados que no vengan se CALCULAN con el algoritmo. Al final de la hoja dejas anotado qué líneas son copiadas y cuáles calculadas (línea CASA_REAL).
 
@@ -141,8 +141,8 @@ CASA_MAS_TP: local empate visit
 CASA_MAS_REMATES: local empate visit
 CASA_JUG_LOCAL: [Jugador] REM 1+ c | 2+ c | 3+ c … · TP 1+ c | 2+ c … · MARCA c ‖ [Jugador 2] …   (v21/12: solo si vienen en el texto; columna que falta = no se escribe)
 CASA_JUG_VISIT: mismo formato   (v21/12)
-PCT_CORNERS: línea % local % visit | ...   (v26/12i · % de partidos de ESTA temporada de cada equipo con MÁS córners totales que la línea; líneas 8.5, 9.5, 10.5, 11.5)
-PCT_TARJETAS: línea % local % visit | ...  (v26/12i · igual con tarjetas totales; líneas 3.5, 4.5, 5.5)
+PCT_CORNERS: línea % local % visit | ...   (v26/12j · % de partidos de ESTA temporada de cada equipo con MÁS córners totales que la línea; líneas 8.5, 9.5, 10.5, 11.5)
+PCT_TARJETAS: línea % local % visit | ...  (v26/12j · igual con tarjetas totales; líneas 3.5, 4.5, 5.5)
 PCT_FUENTE: [web consultada, p. ej. FootyStats / FCStats] · o «SIN DATO»
 CASA_REAL: CASA_RESULTADO | CASA_GOLES_TOTAL[2.5;3.5] | ... | CASA_JUG_LOCAL | CASA_JUG_VISIT   (v06/12: ÚLTIMA línea, obligatoria · v21/12: las CASA_JUG_* que se escriban van SIEMPRE aquí)
 
@@ -155,7 +155,7 @@ CASA_REAL: CASA_RESULTADO | CASA_GOLES_TOTAL[2.5;3.5] | ... | CASA_JUG_LOCAL | C
   - (v26/12) Antes de escribirla, repasa fila por fila: cada línea que listes tiene que venir LITERAL en el texto pegado.
     Una línea calculada metida en CASA_REAL falsea el CLV y el 📐 CONTROL PRO del TURNO ÚNICO.
   - Una fila calculada que además falle un control de coherencia no se «arregla» copiando otra: se recalcula.
-· LÍNEAS PCT_* (v26/12i): SOLO con datos reales de una web de estadísticas consultada en esta sesión (FootyStats,
+· LÍNEAS PCT_* (v26/12j): SOLO con datos reales de una web de estadísticas consultada en esta sesión (FootyStats,
   FCStats o similar), escrita en PCT_FUENTE. Si no puedes consultar ninguna, escribe las tres líneas con «SIN DATO».
   PROHIBIDO calcular o estimar estos % con el modelo: un % inventado abre picks que no deberían salir.
 · Nada más: sin explicaciones, sin títulos, sin texto antes del bloque ⚙️ ni después de la línea CASA_REAL.

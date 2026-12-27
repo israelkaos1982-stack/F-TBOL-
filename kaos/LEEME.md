@@ -14,10 +14,19 @@ Qué traes tú (K10 c): solo hoja Gemini + captura Bet365 del pick (+ alineacion
 
 Reglas fijas: MODO PAPEL, stake fijo 4 € (2.5 % de 157 €) · HA solo en pasos de 0.5 en Bet365 ·
 Gana solo con cuota < 2.05 · Score suelo 66 · estadísticas solo con cuota real vista en Bet365 (K10 a) ·
-K1–K10 en la cabecera de cada texto · revisión cada 30 picks nuevos (K8).
+K1–K10 en la cabecera de cada texto ·
+K11 (27/12): SIEMPRE el MEJOR pick de CADA partido en formato pick (bloque de 7 líneas), operable o 🟤 NO PICK con su motivo · revisión cada 30 picks nuevos (K8).
 
 Picks del 26/12/2026 (resultados en tracker/recs.tsv):
 - 🟣 PICK DAY · Standard–Union SG · HA −1.0 Union SG @1.94 · Score 88 · Value +15.8 % · CMR 1.76 → ✅ 0-2 (jugado a 1.75)
 - PICK normal ⚠️ FRÁGIL · Newcastle–Man City · Tarjetas Newcastle Más de 2.5 @1.80 · Score 70.05 · Value +6.8 % · CMR 1.77 → ❌ 0 tarjetas
 
 tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores de cada versión.
+
+Jornada 27/12/2026 (mejor pick de cada partido, K11):
+- 🟣 PICK DAY · Hearts–Hibernian · HA Hearts −1.5 @2.28 · Score 73 · Value +13.0 % · CMR 2.12
+- 🟤 Anderlecht–STVV · Gana Anderlecht @1.90 · Score 65 · Value +8.2 % · CMR 1.84 (K6)
+- 🟤 Genk–Lommel · HA Genk −1.5 @1.98 · Score ≤65 · Value +10.9 % · CMR 1.87 (K6)
+- 🟤 Crystal Palace–Arsenal · Ambos marcan: Sí @1.80 · Score 65 · Value +8.0 % · CMR 1.75 (K6)
+- 🟤 Modena–Palermo · Más de 2.5 goles @1.85 · Score ≤64 · Value +9.7 % · CMR 1.77 (K6)
+- 🟤 Coventry–Chelsea · Ambos marcan: Sí @1.75 · Score ≤59 · Value +4.0 % · CMR 1.77 (K6 + Value)

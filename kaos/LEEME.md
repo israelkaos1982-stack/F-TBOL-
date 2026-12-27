@@ -23,10 +23,10 @@ Picks del 26/12/2026 (resultados en tracker/recs.tsv):
 
 tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores de cada versión.
 
-Jornada 27/12/2026 (mejor pick de cada partido, K11):
-- 🟣 PICK DAY · Hearts–Hibernian · HA Hearts −1.5 @2.28 · Score 73 · Value +13.0 % · CMR 2.12
-- 🟤 Anderlecht–STVV · Gana Anderlecht @1.90 · Score 65 · Value +8.2 % · CMR 1.84 (K6; H2H sin marcadores verificables, P3=0)
-- 🟤 Genk–Lommel · HA Genk −1.5 @1.98 · Score ≤65 · Value +10.9 % · CMR 1.87 (K6)
-- 🟤 Crystal Palace–Arsenal · Ambos marcan: Sí @1.80 · Score 80 con H2H 4/5 · Value +8.0 % · CMR 1.75 (K2: lado B con Score ≥ 80)
-- 🟤 Modena–Palermo · Más de 2.5 goles @1.85 · Score ≤64 · Value +9.7 % · CMR 1.77 (K6)
-- 🟤 Coventry–Chelsea · Ambos marcan: Sí @1.75 · Score ≤59 · Value +4.0 % · CMR 1.77 (K6 + Value)
+Jornada 27/12/2026 (mejor pick de cada partido, K11 · recalculado con H2H/bajas de ceroacero + Sofascore + AccuWeather):
+- 🟡 PICK DAY FILO · Anderlecht–STVV · Gana Anderlecht @1.90 · Score 87 (19+20+15+8+15+10) · Value +8.2 % · colchón +2.5 % · CMR 1.84 · PD 147
+- 🟣 PICK DAY · Hearts–Hibernian · HA Hearts −1.5 @2.28 · Score 84 (25+20+4+15+15+5) · Value +13.0 % · CMR 2.12 · PD 136
+- 🟢 PICK · Modena–Palermo · Ambos marcan: Sí @1.70 · Score 72 (12+12+15+15+8+10) · Value +6.5 % (frágil) · CMR 1.68 · K3 (1 por jornada)
+- 🟤 Coventry–Chelsea · Ambos marcan: Sí @1.75 · Score 67 · Value +7.3 % · CMR 1.71 (K3: el BTTS del día es Modena; filtro de realidad sin confirmar)
+- 🟤 Genk–Lommel · HA Genk −1.5 @1.98 · Score ≤65 (sin H2H, P3=0) · Value +10.9 % · CMR 1.87 (K6)
+- 🟤 Crystal Palace–Arsenal · Ambos marcan: Sí @1.80 · Score 80 · Value +8.0 % · CMR 1.75 (K2: lado B con Score ≥ 80)

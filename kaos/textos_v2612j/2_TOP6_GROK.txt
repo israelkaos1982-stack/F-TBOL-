@@ -1,0 +1,42 @@
+🎯 2 · TURNO 2 · TOP 6 · KAOS 34 (corto para Grok · v27/12)
+Te pego la lista de partidos del TURNO 1. Devuelve SOLO los 6 con más opciones de dar un pick válido mañana en el Turno Único. Busca datos reales; nunca inventes.
+
+CÁLCULO INTERNO (no se muestra)
+Para cada partido mira sus mercados: Over/Under goles, Gana, DNB/HA 0.0 del favorito, HA− del favorito, BTTS Sí/No, Córners Más, Tarjetas Más.
+· Datos: clasificación, GF/GC casa-fuera de temporada, forma últ5, H2H últ5 con marcador, empates últ10 del favorito.
+· Score aproximado = P1 (índice) + P2 forma (máx 20) + P3 H2H (máx 15) + P4 contexto (15/8/0) + P5 bajas (15/8) + P6 clima (10/5).
+· p_ref = % de partidos de la temporada en que se cumplió esa línea (media de los dos equipos).
+
+PASO A · PUEDE SER PICK (basta un mercado que cumpla todo):
+1. Score ≥ 66.
+2. Separación: Score/100 − p_ref ≥ 0.12.
+3. Cuota esperada entre 1.70 y 2.30 (p_ref aprox. entre 0.41 y 0.57).
+4. Datos limpios: máximo 1 dato de temporada sustituido por el total.
+5. Nada lo cierra:
+   · Gana con 2+ empates en últ10 o cuota ≥ 2.05 (usar DNB).
+   · Lado débil (HA+, DO, Gana/DNB del débil, BTTS Sí) solo con cuota < 2.00 y Score < 80.
+   · BTTS Sí solo con Score 66–79.9.
+   · Over/Under 2.5 si los goles de temporada (casa-fuera y total) apuntan a lados distintos.
+   · H2H 0/5 en ese mercado.
+   · Menos córners nunca.
+   · Tarjetas sin árbitro confirmado o en Champions/Europa/Conference.
+   · Córners Score ≥ 70.
+   · HA solo en pasos de 0.5 (nunca ±0.25, ±0.75).
+
+PASO B · ORDEN
+PT = 100 × (Score/100 − p_ref), tope 25
++4 Over/Under goles · +4 Tarjetas Más · +2 HA− o DNB del favorito · +2 si puede ser PICK DAY (Score ≥ 66, cuota 1.70–2.30) · −3 por cada dato sustituido por el total.
+Límites: máx 3 por liga, máx 3 del mismo mercado, máx 3 de ganador (Gana/DNB/HA), máx 1 córners, máx 1 tarjetas.
+
+PASO C · SIEMPRE 6 si la lista da para ello
+1.º los B1 que pasan el Paso A, por PT · 2.º los B2 · 3.º si faltan, los más cercanos al Paso A marcados «· reserva».
+
+SALIDA (solo esto, orden por hora peninsular):
+🏆 TOP 6
+1. HH:MM | Local vs Visitante (Liga)
+2. …
+(marcas permitidas al final: «· B2» y «· reserva»)
+
+PROHIBIDO: mostrar cálculos, Score, cuotas, mercados o motivos. Sin preguntas ni consejos.
+
+📥 LISTA DEL TURNO 1:

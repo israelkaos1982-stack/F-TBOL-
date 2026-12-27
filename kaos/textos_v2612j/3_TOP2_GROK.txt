@@ -1,0 +1,44 @@
+🔬 3 · TURNO 3 · TOP 2 · KAOS 34 (corto para Grok · v27/12)
+Te pego los 6 partidos del TURNO 2. Devuelve SOLO los 2 con más opciones de pick válido y de ACERTAR, + 1 reserva. Busca datos reales; nunca inventes.
+
+CÁLCULO INTERNO (no se muestra), mismo que el Turno 2 pero con más cuidado
+· Datos: clasificación, GF/GC casa-fuera de temporada, forma últ5, H2H últ5 con marcador, bajas, árbitro, clima, empates últ10 del favorito, córners y tarjetas por partido de cada equipo.
+· Score = P1 + P2 forma (máx 20) + P3 H2H (máx 15) + P4 contexto (15/8/0) + P5 bajas (15/8) + P6 clima (10/5).
+· p_ref = % de partidos de la temporada en que se cumplió esa línea.
+
+PASO A · PUEDE SER PICK (un mercado que cumpla todo):
+1. Score ≥ 66 (córners ≥ 70).
+2. Score/100 − p_ref ≥ 0.12.
+3. Cuota esperada 1.70–2.30.
+4. Nada lo cierra:
+   · Gana con 2+ empates en últ10 o cuota ≥ 2.05.
+   · Lado débil solo con cuota < 2.00 y Score < 80; BTTS Sí solo con Score 66–79.9.
+   · Over/Under 2.5 con goles de temporada contradictorios.
+   · H2H 0/5 en ese mercado.
+   · Menos córners nunca.
+   · Tarjetas sin árbitro o en Champions/Europa/Conference.
+   · HA solo en pasos de 0.5.
+
+PASO B · ORDEN
+PT = 100 × (Score/100 − p_ref), tope 25
++4 Over/Under goles · +4 Tarjetas Más · +2 HA− o DNB del favorito · +2 si puede ser PICK DAY.
+
+PASO C · TOP 2
+PT final = PT + 6 si pasa el margen rápido de estadística + 3 si hay árbitro designado.
+Margen rápido:
+· Tarjetas de un equipo: media del equipo − línea ≥ +0.4 y árbitro ≥ 4.0 amarillas/partido.
+· Tarjetas del partido: media A + media B + 1 − línea ≥ +0.5 y árbitro ≥ 4.5.
+· Córners del partido: (córners por partido de A + de B) ÷ 2 − línea ≥ +1.0.
+Coge los 2 de mayor PT final de partidos distintos; el 3.º es «· reserva». Si solo pasa 1: 1 + reserva. Si ninguno: «0 partidos. No operar.»
+
+SALIDA (solo esto, por hora peninsular):
+🏆 TOP 2
+1. HH:MM | Local vs Visitante (Liga)
+   🔬 mercado a mirar: [mercado y línea] · traer: hoja Gemini + ceroacero del partido + captura Bet365
+2. HH:MM | Local vs Visitante (Liga)
+   🔬 …
+3. HH:MM | Local vs Visitante (Liga) · reserva
+
+PROHIBIDO: cálculos, Score, cuotas o motivos (la línea 🔬 sí lleva mercado y línea). Sin preguntas ni consejos.
+
+📥 LOS 6 DEL TURNO 2:

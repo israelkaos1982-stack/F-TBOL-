@@ -33,6 +33,8 @@ K13 ANULADA (27/12 tarde): el colchón es casi solo la cuota (≥ +5 % solo con 
 K17 (27/12): PICK DAY se ordena con PD = mín(Score, 80) + p_cal×100 + BONUS · stake fijo 10 €, nunca por Score ni por Value.
 K18 (27/12): si la cuota del mejor mercado queda fuera de 1.70–2.15, mirar las otras líneas del mismo mercado antes de NO PICK (caso Hearts −1.0 @1.74).
 K19 (27/12): si falta un dato, se le pide a Israel en otra web (FootyStats, Sofascore, FCStats, Flashscore); nunca descartar por un dato que puede traer (caso Coventry, BTTS mínimo 54 %).
+K20 (27/12): 🧪 PICK PRUEBA = Score 60–65.9 que pasa todo lo demás, a 0 € y fuera del ROI; a los 20–30 se decide si el suelo baja a 60.
+K21 (27/12): PICK DAY sin el freno de FRÁGIL en 66–69.9 y con «Ambos marcan: Sí» admitido dentro de la ventana K3 (Score 65–69.9 = 22-11, +27 %).
 Resultado 27/12: Modena ✅ · Hearts ❌ (1-0) · Anderlecht ❌ (2-2) · Cartaginés ✅ (NO PICK) · −7,70 € a 10 €.
 
 Jornada 27/12/2026 (mejor pick de cada partido, K11 · recalculado con H2H/bajas de ceroacero + Sofascore + AccuWeather):

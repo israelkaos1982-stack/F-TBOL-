@@ -70,6 +70,14 @@
      córners/tarjetas → FCStats · H2H que falte → Sofascore (partido → H2H) o Flashscore. Ojo: con «% marca» y «% encaja»
      de ceroacero solo sale el MÍNIMO de ambos marcan (marca + encaja − 100); si ese mínimo no llega al umbral, se PIDE el %
      exacto antes de decidir (caso Coventry–Chelsea: mínimo 54 %, real desconocido → descartado sin pedirlo, error).
+  K20 🧪 PICK PRUEBA (v27/12 · petición de Israel · Tracker por Score: 60–64.9 = 5-1, 55–59.9 = 3-1, 50–54.9 = 0-3, solo 13
+     apuestas): un mercado con Score 60–65.9 que pase TODO lo demás (cuota 1.70–2.15, Value ≥ +5 %, K2, K3, K14, filtro de
+     realidad, REGLA 1) se apunta como «🧪 PICK PRUEBA» a 0 €, FUERA del ROI, en su bloque de 7 líneas. A los 20–30 PICK
+     PRUEBA cerrados se revisa: si ganan, el suelo K6 baja de 66 a 60; si no, se queda en 66. Score < 60 sigue NO PICK.
+  K21 🟣 PICK DAY SIN DOS FRENOS (v27/12 · petición de Israel · Tracker: Score 65–69.9 = 22-11 (66.7 %, +27 %), mejor que
+     70–74.9 = 19-16 (+0.7 %) · Ambos marcan: Sí dentro de la ventana K3 = 5-1): se QUITAN del PICK DAY (a) «tramo 66–69.9
+     no FRÁGIL / un FRÁGIL solo con Score ≥ 70» y (b) «no BTTS Sí». Un FRÁGIL con Score ≥ 66 puede ser PICK DAY (etiqueta
+     🟡 PICK FILO) y «Ambos marcan: Sí» dentro de la ventana K3 también. Siguen fuera: Remates/Tiros (salvo K7), Under Córners.
   K9 📊 ESTADÍSTICAS SIN DATO DEL RIVAL O SIN H2H (v26/12f · petición de Israel 26/12):
      a) TAR-EQ (tarjetas de un equipo) SIN B: si B (tarjetas que reciben los rivales del OTRO equipo) no aparece
         tras buscar en ≥3 fuentes, B se DERIVA si se puede: tarjetas del partido en los partidos del otro equipo
@@ -146,7 +154,7 @@ Este turno entrega los PICK DAY del día (1, 2 o 3) y, debajo, los PICKS NORMALE
     (StrikerAPI) como 2.ª fuente. Si un dato no llega, se dice qué P queda capado y por qué; nunca se inventa.
     K2 se MANTIENE (Tracker: lado B dentro de la ventana 11-2 · fuera 3-14).
   · PICK NORMAL = pick operable del TURNO ÚNICO (etiqueta PICK, no 🟤 NO PICK) que pasa N1, N2, N5, N6, N8–N16
-    y la comprobación rápida, pero no llega a PICK DAY (p. ej. Value +5 % a +7 %, o FRÁGIL con Score < 70).
+    y la comprobación rápida, pero no llega a PICK DAY (p. ej. Value +5 % a +7 %).
     Se juega igual: mismo stake fijo 10 €. Máx 1 pick por partido y los topes de lado S de K5 e.
   · No se listan NO PICK, REGLA 1, inventario, tablas ni resumen.
   · Si ningún pick cumple PICK DAY: bloque «Hoy no hay PICK DAY» y, debajo, los normales si los hay.
@@ -166,7 +174,7 @@ Un pick queda FUERA si cumple cualquiera de estas:
   N1 condicional (cuota «(mín.)») · N2 Value < +5 % o sin fórmula
   N3 Score < umbral + 1 (FT/HT < 65 · mercados de umbral 62 < 63)
   N4 mercado flojo sin Score ≥ 66 y Value ≥ +7 % (BTTS No, Más de 2.5 goles, Gana local / DNB local)
-     · en 66–69.9 además no FRÁGIL · Córners Más, Remates y Tiros a puerta: Score ≥ 70 y Value ≥ +7 % (KAOS 34)
+     · (K21: ya no se exige no FRÁGIL en 66–69.9) · Córners Más, Remates y Tiros a puerta: Score ≥ 70 y Value ≥ +7 % (KAOS 34)
      · Under Córners siempre fuera · BTTS Sí fuera salvo ventana K3 (cuota < 2.00, Score 66–79.9)
   N5 cuota fuera de rango · N6 comprobación rápida con problema (abajo)
   N8 datos incompletos o no v17/12e ni v21/12 · N9 REGLA 1 (HA+ / DO del débil) · N10 fila ⚠️ INCOHERENTE
@@ -191,14 +199,13 @@ en mercados de goles. Cualquier problema → fuera. No se escribe salvo en el pi
 PASO 2 · REQUISITOS DE PICK DAY (todos)
 ───────────────────────────────────────────────────────────────────
   · Score ≥ 66 (en combinada, el Score de la base) (v21/12; antes 70)
-  · Tramo 66–69.9: además NO FRÁGIL (sensibilidad 0.05 ≥ +5 %). Un ⚠️ FRÁGIL solo
-    puede ser PICK DAY con Score ≥ 70. (v21/12)
+  · (K21 · v27/12) Sin freno por FRÁGIL: un FRÁGIL con Score ≥ 66 puede ser PICK DAY (etiqueta 🟡 PICK FILO).
   · Value cal ≥ +7 % (en combinada, el de la base y el COMBI)
   · Cuota DENTRO de 1.70–2.30 (en combinada, la cuota de la base)
-  · No condicional · comprobación rápida OK · no Remates/Tiros a puerta · no BTTS Sí · no Under Córners
+  · No condicional · comprobación rápida OK · no Remates/Tiros a puerta (salvo K7) · no Under Córners (BTTS Sí ya vale en ventana K3 · K21)
   · Goles (Over/Under, BTTS No): FGI split y FGI total al MISMO lado (si no viene escrito → fuera)
   · Lado contrario de la misma línea con Score < su umbral (N12 · v24/12)
-  · Frágil SÍ puede ser PICK DAY solo con Score ≥ 70 (se copia ⚠️ FRÁGIL) (v21/12)
+  · «Ambos marcan: Sí» SÍ puede ser PICK DAY dentro de la ventana K3 (cuota < 2.00, Score 66–79.9) (K21 · v27/12)
 
 ───────────────────────────────────────────────────────────────────
 PASO 3 · ORDEN Y CUÁNTOS (1, 2 o 3)
@@ -263,12 +270,15 @@ Debajo de cada bloque, fuera del código, solo estas 6 líneas:
 ➕ PICKS NORMALES (v26/12j) — debajo de los PICK DAY, cada uno en su bloque ```text (mismas 7 líneas,
 con «🥈 PICK [N] · PICK (normal)» y «⚠️ FRÁGIL» si lo es) y debajo solo 2 líneas:
   🧾 REGISTRO · mercado [__] · línea [__] · cuota [X.XX] (vista/hoja) · p_cal [__] · Value [__] · CMR [__] · familia [__] · lado [__] · 10 €
-  🎯 CUOTA MÍNIMA REAL __ · por qué no es PICK DAY: [Value < +7 % / FRÁGIL con Score < 70 / cuota fuera 1.70–2.30 …]
+  🎯 CUOTA MÍNIMA REAL __ · por qué no es PICK DAY: [Value < +7 % / cuota fuera 1.70–2.15 …]
 
 Cierre: tres líneas (v26/12j):
   «🛡️ Más sólido hoy: PICK [N] · [mercado] · colchón __ %»   (con 1 solo PICK DAY: su semáforo)
   «🎯 Picks de hoy: [N] · [lista corta: mercado @cuota, uno por pick, PICK DAY primero]»
   «📊 En papel: N PICK DAY + M normales = __ picks × 2.5 % = __ % BR teórico · sin dinero real»
+
+🧪 PICKS PRUEBA (K20 · v27/12) — debajo de los normales, cada uno en su bloque ```text de 7 líneas con
+«🧪 PICK PRUEBA · 0 €» en la 2.ª línea; Score 60–65.9 y todo lo demás en regla. Fuera del ROI.
 
 Si no hay ningún PICK DAY, este bloque y, debajo, los PICKS NORMALES (si no hay ninguno de los dos, solo este bloque):
 ```text

@@ -29,7 +29,8 @@ K3 (27/12): fuera el «máx 1 Ambos marcan por jornada» (sin datos; la ventana 
 K15 (27/12): cuota máxima 2.15 (2.15–2.30 iba 4-7).
 K16 (27/12): Gana con Score ≥ 80 → su DNB (Gana ≥ 80 iba 1-4).
 K14 (27/12): H2H 0/5 en el mercado (≥5 H2H con marcador) → 🟤 NO PICK aunque pase el Score (caso Santa Clara 4-0).
-K13 (27/12): colchón < +5 % (FILO) → 🟤 NO PICK · Tracker FILO 0-2-1.
+K13 ANULADA (27/12 tarde): el colchón es casi solo la cuota (≥ +5 % solo con cuota ≥ 1.96); FILO vuelve a ser solo etiqueta.
+K17 (27/12): PICK DAY se ordena con PD = mín(Score, 80) + p_cal×100 + BONUS · stake fijo 10 €, nunca por Score ni por Value.
 Resultado 27/12: Modena ✅ · Hearts ❌ (1-0) · Anderlecht ❌ (2-2) · Cartaginés ✅ (NO PICK) · −7,70 € a 10 €.
 
 Jornada 27/12/2026 (mejor pick de cada partido, K11 · recalculado con H2H/bajas de ceroacero + Sofascore + AccuWeather):

@@ -2,13 +2,14 @@
 
 Orden de uso (todos v26/12j, siempre juntos):
 
-1. 🔎 TURNO_1_CRIBA
-2. 🎯 TURNO_2_TOP6 — 6 partidos, lista limpia
-3. 🔬 TURNO_3_TOP2 — de esos 6 deja 2 (+1 reserva) y dice qué captura de Bet365 traer
-4. 🐳 PROMPT_LEAD (Gemini) — hoja de cuotas solo de los 2
-5. 🏆 TURNO_UNICO (2 partes)
-6. 💜 TURNO_FINAL_PICK_DAY_Y_NORMALES — PICK DAY + picks normales (también se juegan)
-0. 📘 KAOS33_KAOS34 base (2 partes) · CONTROL_PRO_TRACKER
+1. 🔎 1_CRIBA (Grok: 1_CRIBA_GROK) — lista de partidos del día
+2. 🎯 2_TOP6 (Grok) — 6 partidos
+3. 🔬 3_TOP2 (Grok) — 2 partidos + 1 reserva (sáltalo si quieres que Claude mire los 6)
+4. 🐳 4_LEAD_GEMINI — hoja de cuotas de cada partido
+5. 📋 5_DATOS — Claude dice qué traer de ceroacero / Sofascore / Bet365 de cada partido (K12)
+6. 🏆 6_TURNO_UNICO parte 1 + parte 2 (Grok: 6_TURNO_UNICO_GROK) — análisis
+7. 💜 7_TURNO_FINAL — PICK DAY + mejor pick de cada partido en formato pick (K11)
+BASE: 📘 BASE_KAOS33_KAOS34 (2 partes) · EXTRA_CONTROL_PRO_TRACKER
 
 Qué traes tú (K10 c): solo hoja Gemini + captura Bet365 del pick (+ alineaciones Sofascore si falta < 1 h). Lo demás lo busco yo.
 

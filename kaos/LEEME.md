@@ -16,6 +16,7 @@ Reglas fijas: MODO PAPEL, stake fijo 4 € (2.5 % de 157 €) · HA solo en paso
 Gana solo con cuota < 2.05 · Score suelo 66 · estadísticas solo con cuota real vista en Bet365 (K10 a) ·
 K1–K10 en la cabecera de cada texto ·
 K11 (27/12): SIEMPRE el MEJOR pick de CADA partido en formato pick (bloque de 7 líneas), operable o 🟤 NO PICK con su motivo · revisión cada 30 picks nuevos (K8).
+K12 (27/12): investigar los 6 partidos del día y pedir a Israel, partido a partido, qué dato traer y de qué web (Sofascore forma/bajas · ceroacero H2H/bajas/% temporada · FCStats/BeSoccer stats · Bet365 cuota); Claude pone clima, clasificación, GF/GC y 2.ª fuente de bajas · K2 se mantiene.
 
 Picks del 26/12/2026 (resultados en tracker/recs.tsv):
 - 🟣 PICK DAY · Standard–Union SG · HA −1.0 Union SG @1.94 · Score 88 · Value +15.8 % · CMR 1.76 → ✅ 0-2 (jugado a 1.75)

@@ -12,10 +12,10 @@ Orden de uso (todos v26/12j, siempre juntos):
 
 Qué traes tú (K10 c): solo hoja Gemini + captura Bet365 del pick (+ alineaciones Sofascore si falta < 1 h). Lo demás lo busco yo.
 
-Reglas fijas: MODO PAPEL, stake fijo 4 € (2.5 % de 157 €) · HA solo en pasos de 0.5 en Bet365 ·
+Reglas fijas: MODO PAPEL, stake fijo 10 € (banca teórica 400 €, v27/12) · HA solo en pasos de 0.5 en Bet365 ·
 Gana solo con cuota < 2.05 · Score suelo 66 · estadísticas solo con cuota real vista en Bet365 (K10 a) ·
 K1–K10 en la cabecera de cada texto ·
-K11 (27/12): SIEMPRE el MEJOR pick de CADA partido en formato pick (bloque de 7 líneas), operable o 🟤 NO PICK con su motivo · revisión cada 30 picks nuevos (K8).
+K11 (27/12): SIEMPRE el MEJOR pick de CADA partido en formato pick (bloque de 7 líneas), operable o 🟤 NO PICK con su motivo · revisión diaria con el Tracker (K8, v27/12).
 K12 (27/12): investigar los 6 partidos del día y pedir a Israel, partido a partido, qué dato traer y de qué web (Sofascore forma/bajas · ceroacero H2H/bajas/% temporada · FCStats/BeSoccer stats · Bet365 cuota); Claude pone clima, clasificación, GF/GC y 2.ª fuente de bajas · K2 se mantiene.
 
 Picks del 26/12/2026 (resultados en tracker/recs.tsv):
@@ -23,6 +23,9 @@ Picks del 26/12/2026 (resultados en tracker/recs.tsv):
 - PICK normal ⚠️ FRÁGIL · Newcastle–Man City · Tarjetas Newcastle Más de 2.5 @1.80 · Score 70.05 · Value +6.8 % · CMR 1.77 → ❌ 0 tarjetas
 
 tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores de cada versión.
+
+K13 (27/12): colchón < +5 % (FILO) → 🟤 NO PICK · Tracker FILO 0-2-1.
+Resultado 27/12: Modena ✅ · Hearts ❌ (1-0) · Anderlecht ❌ (2-2) · Cartaginés ✅ (NO PICK) · −7,70 € a 10 €.
 
 Jornada 27/12/2026 (mejor pick de cada partido, K11 · recalculado con H2H/bajas de ceroacero + Sofascore + AccuWeather):
 - 🟡 PICK DAY FILO · Anderlecht–STVV · Gana Anderlecht @1.90 · Score 87 (19+20+15+8+15+10) · Value +8.2 % · colchón +2.5 % · CMR 1.84 · PD 147

@@ -4,7 +4,7 @@
   🏆 5 TURNO ÚNICO (TXT1) → 💜 6 TURNO FINAL (TXT2-PD) · base: 📘 0 KAOS 33 + reglas 🧬 KAOS 34. Todos v26/12j.
   Herramientas reales en todos: StrikerAPI (principal) · Arena Rete · SportStatsAPI · Live Football API ·
   Statz (si responde) · AccuWeather · búsqueda web. Si una no responde, se dice y se usa la siguiente.
-  Constantes: K_CAL 0.08 · Value +5 % (PICK DAY +7 %) · CMR = 1.05 ÷ p_cal (se recalibran cada 30 picks con el Tracker · KAOS 34).
+  Constantes: K_CAL 0.08 · Value +5 % (PICK DAY +7 %) · CMR = 1.05 ÷ p_cal (se recalibran tras cada jornada con el Tracker · KAOS 34).
 🧬 KAOS 34 · REGLAS NUEVAS (v26/12j) · MANDAN sobre cualquier regla anterior de este texto que las contradiga
   Base: 148 picks del Tracker (05/11–26/12). Se levanta la congelación «sin cambios hasta el pick 30».
   K1 🧭 LADO obligatorio en cada pick (en la línea 📐 y en el 🧾 REGISTRO): ¿quién tiene que cumplir?
@@ -42,7 +42,11 @@
      Tarjetas Más y bloque HT; 0 para el resto. Córners, remates y tiros SÍ pueden ser PICK DAY si pasan
      todo (Score ≥ 70, Value ≥ +7 %).
   K8 HONESTIDAD: estas reglas salen de mirar los mismos 148 picks (riesgo de sobreajuste). Se revisan
-     cada 30 picks nuevos con el Tracker; si una regla nueva pierde dinero en esos 30, se quita.
+     tras CADA jornada con el Tracker (v27/12: no hace falta llegar a 30 picks); si una regla pierde dinero
+     de forma clara se quita o se ajusta, diciendo siempre el tamaño de la muestra.
+  K13 🟡 FILO = NO SE JUEGA (v27/12 · revisión diaria K8): un pick con colchón < +5 % (antes 🟡 PICK FILO) pasa a
+     🟤 NO PICK (K13 colchón < 5 %). Tracker FILO: 0-2-1 (Olympiacos, Anderlecht perdidos; Kawkab nulo). Muestra corta:
+     se revisa cada día; si los FILO en papel empiezan a ganar, se recupera.
   K9 📊 ESTADÍSTICAS SIN DATO DEL RIVAL O SIN H2H (v26/12f · petición de Israel 26/12):
      a) TAR-EQ (tarjetas de un equipo) SIN B: si B (tarjetas que reciben los rivales del OTRO equipo) no aparece
         tras buscar en ≥3 fuentes, B se DERIVA si se puede: tarjetas del partido en los partidos del otro equipo
@@ -85,7 +89,7 @@
      del equipo elegido paga 2.05 o más, se sustituye por su Empate no válido (DNB), si está en rango y es APTO con su
      propio Score y Value; si no, ese partido queda sin pick de ganador. No se pasa a HA −0.5 (es el mismo Gana).
   💶 STAKE FIJO (v26/12b): cada pick operable (PICK DAY, PICK FILO o PICK) = el MISMO importe = 2.5 % BR
-     (banca 157 € → 4 € por pick). Prohibido subir o bajar por Score, etiqueta o racha. Los 🟤 NO PICK = 0 €.
+     (stake fijo 10 € por pick · banca teórica 400 € · v27/12). Prohibido subir o bajar por Score, etiqueta o racha. Los 🟤 NO PICK = 0 €.
      Se registra y se juega EXACTAMENTE la línea y la cuota de la ficha; si Bet365 no la ofrece, el pick queda «no jugado».
   Las referencias internas a versiones anteriores (v21/12, v24/12…) son el historial de cada regla, no otra versión.
 ───────────────────────────────────────────────────────────────────
@@ -108,7 +112,7 @@ Este turno entrega los PICK DAY del día (1, 2 o 3) y, debajo, los PICKS NORMALE
     el MEJOR mercado de CADA partido de la hoja (el de mayor Score dentro de rango), cada uno en su bloque ```text de
     7 líneas, aunque no sea operable. Los no operables llevan en la 2.ª línea «🟤 NO PICK (motivo: K6 Score < 66 /
     Value < +5 % / K2 …)» y debajo 1 línea: «Score [desglose P1+P2+P3+P4+P5+P6] · Value [__] · CMR [__]». Solo los
-    operables se juegan (4 €); los NO PICK van al papel FUERA del ROI.
+    operables se juegan (10 €); los NO PICK van al papel FUERA del ROI.
   ★ K12 (petición fija de Israel 27/12 · «investiga los 6 partidos y dime de qué web necesitas los datos de cada uno»):
     ANTES de puntuar, para CADA uno de los 6 partidos del día, dar una tabla «QUÉ TRAES Y DE DÓNDE» con lo que falta:
       P2 forma últimos 5 → Sofascore (Partidos) · P3 H2H con marcadores → ceroacero (Confrontos) ·
@@ -120,7 +124,7 @@ Este turno entrega los PICK DAY del día (1, 2 o 3) y, debajo, los PICKS NORMALE
     K2 se MANTIENE (Tracker: lado B dentro de la ventana 11-2 · fuera 3-14).
   · PICK NORMAL = pick operable del TURNO ÚNICO (etiqueta PICK, no 🟤 NO PICK) que pasa N1, N2, N5, N6, N8–N16
     y la comprobación rápida, pero no llega a PICK DAY (p. ej. Value +5 % a +7 %, o FRÁGIL con Score < 70).
-    Se juega igual: mismo stake fijo 4 € (2.5 % BR). Máx 1 pick por partido y los topes de lado S de K5 e.
+    Se juega igual: mismo stake fijo 10 €. Máx 1 pick por partido y los topes de lado S de K5 e.
   · No se listan NO PICK, REGLA 1, inventario, tablas ni resumen.
   · Si ningún pick cumple PICK DAY: bloque «Hoy no hay PICK DAY» y, debajo, los normales si los hay.
   · Todo en UNA respuesta, sin preguntas, consejos ni «paso siguiente».
@@ -212,7 +216,7 @@ Cada PICK DAY en su propio bloque ```text con 7 líneas (copiadas del pick origi
 
 ```text
 📄 MODO PAPEL · pick N/30 · sin dinero real
-🥇 PICK [N] · 🟣 PICK DAY   (o «· 🟡 PICK FILO» si el colchón es < +5 % · v23/12)
+🥇 PICK [N] · 🟣 PICK DAY   (K13 v27/12: si el colchón es < +5 % ya NO es pick → 🟤 NO PICK)
 ⚽ [Local] vs [Visitante]
 🏆 [Liga] · 🕐 [HH:MM]
 📊 [Mercado]   (combinada: «[base] + [pata]»)
@@ -235,7 +239,7 @@ Debajo de cada bloque, fuera del código, solo estas 6 líneas:
 
 ➕ PICKS NORMALES (v26/12j) — debajo de los PICK DAY, cada uno en su bloque ```text (mismas 7 líneas,
 con «🥈 PICK [N] · PICK (normal)» y «⚠️ FRÁGIL» si lo es) y debajo solo 2 líneas:
-  🧾 REGISTRO · mercado [__] · línea [__] · cuota [X.XX] (vista/hoja) · p_cal [__] · Value [__] · CMR [__] · familia [__] · lado [__] · 4 €
+  🧾 REGISTRO · mercado [__] · línea [__] · cuota [X.XX] (vista/hoja) · p_cal [__] · Value [__] · CMR [__] · familia [__] · lado [__] · 10 €
   🎯 CUOTA MÍNIMA REAL __ · por qué no es PICK DAY: [Value < +7 % / FRÁGIL con Score < 70 / cuota fuera 1.70–2.30 …]
 
 Cierre: tres líneas (v26/12j):

@@ -25,8 +25,8 @@ tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores
 
 Jornada 27/12/2026 (mejor pick de cada partido, K11):
 - 🟣 PICK DAY · Hearts–Hibernian · HA Hearts −1.5 @2.28 · Score 73 · Value +13.0 % · CMR 2.12
-- 🟤 Anderlecht–STVV · Gana Anderlecht @1.90 · Score 65 · Value +8.2 % · CMR 1.84 (K6)
+- 🟤 Anderlecht–STVV · Gana Anderlecht @1.90 · Score 65 · Value +8.2 % · CMR 1.84 (K6; H2H sin marcadores verificables, P3=0)
 - 🟤 Genk–Lommel · HA Genk −1.5 @1.98 · Score ≤65 · Value +10.9 % · CMR 1.87 (K6)
-- 🟤 Crystal Palace–Arsenal · Ambos marcan: Sí @1.80 · Score 65 · Value +8.0 % · CMR 1.75 (K6)
+- 🟤 Crystal Palace–Arsenal · Ambos marcan: Sí @1.80 · Score 80 con H2H 4/5 · Value +8.0 % · CMR 1.75 (K2: lado B con Score ≥ 80)
 - 🟤 Modena–Palermo · Más de 2.5 goles @1.85 · Score ≤64 · Value +9.7 % · CMR 1.77 (K6)
 - 🟤 Coventry–Chelsea · Ambos marcan: Sí @1.75 · Score ≤59 · Value +4.0 % · CMR 1.77 (K6 + Value)

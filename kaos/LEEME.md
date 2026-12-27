@@ -24,6 +24,7 @@ Picks del 26/12/2026 (resultados en tracker/recs.tsv):
 
 tracker/recs.tsv = 148 picks del Tracker (05/11–26/12). scripts/ = generadores de cada versión.
 
+K3 (27/12): fuera el «máx 1 Ambos marcan por jornada» (sin datos; la ventana cuota < 2.00 y Score 66–79.9 sigue: 4-0 dentro, contando NO PICK).
 K13 (27/12): colchón < +5 % (FILO) → 🟤 NO PICK · Tracker FILO 0-2-1.
 Resultado 27/12: Modena ✅ · Hearts ❌ (1-0) · Anderlecht ❌ (2-2) · Cartaginés ✅ (NO PICK) · −7,70 € a 10 €.
 

@@ -1,3 +1,7 @@
+# ⚠️ DESDE 28/12: MÉTODO CORTO → carpeta textos_v2812/ (ver su LEEME.txt)
+Los textos de textos_v2612j/ (turnos 1–7, K1–K23, Score/PD/FGI) quedan ARCHIVADOS, no se usan.
+Dinero real solo en goles (más/menos), hándicap asiático y DNB · 10 € fijos · máx 2 picks/día · cuota 1.70–2.10.
+
 # KAOS 34 · v26/12j — textos vigentes (guardado a fuego 26/12/2026)
 
 Orden de uso (todos v26/12j, siempre juntos):

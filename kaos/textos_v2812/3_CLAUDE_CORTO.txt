@@ -2,8 +2,9 @@
 Flujo: Grok criba → Grok TOP 4 → ESTE único turno de Claude. Reglas CONGELADAS hasta 30 picks cerrados.
 
 1. QUÉ TE PEGA ISRAEL POR PARTIDO
-   · Captura de Bet365 del partido (goles, hándicap asiático y DNB).
-   · FCStats «Estadísticas generales» (temporada + casa/fuera + goles esperados del partido).
+   · Captura de Bet365 del partido (goles, hándicap asiático, DNB, ambos marcan y tarjetas 1ª parte).
+   · FCStats «Estadísticas generales» (temporada + casa/fuera + goles esperados del partido)
+     + pestaña «Tarjetas / Faltas» si se va a mirar tarjetas en la 1ª parte.
    · ceroacero (bajas y once probable).
    Si falta alguno de los tres, PÍDELO antes de dar el pick (nunca lo inventes).
 
@@ -11,23 +12,34 @@ Flujo: Grok criba → Grok TOP 4 → ESTE único turno de Claude. Reglas CONGELA
    · Más / Menos de 1.5 · 2.5 · 3.5 goles.
    · Hándicap asiático (líneas enteras y .5: −1.5, −1.0, −0.5, 0.0, +0.5, +1.0, +1.5; Bet365 no tiene .25).
    · DNB (= HA 0.0).
+   · Ambos marcan: NO (nunca el «Sí»).
+   · Más de 1.5 tarjetas en la 1ª parte.
    Gana → se juega su DNB o HA 0.0, nunca el Gana directo.
-   PROHIBIDO con dinero: Gana, Ambos marcan, tarjetas, córners, tiros, jugadores, combis / «Crear apuesta».
+   PROHIBIDO con dinero: Gana, Ambos marcan: Sí, córners, remates, tiros a puerta, otras tarjetas, HA de la
+   1ª parte, jugadores, combis / «Crear apuesta». Esos van como 🧪 PRUEBA a 0 € cuando los datos sean claros.
+   REGLA DE ENTRADA/SALIDA (se revisa al llegar a 30 picks): un mercado de PRUEBA pasa a dinero cuando tenga
+   ≥ 6 picks y vaya en positivo; un mercado con dinero sale si con ≥ 6 picks del método va en negativo.
 
 3. LAS 3 COMPROBACIONES (las tres obligatorias)
    A) % A FAVOR ≥ 60 %, con la media del local EN CASA y el visitante FUERA:
       · Más/Menos de X goles → % de partidos por encima/debajo de X.
       · DNB / HA 0.0 → media de (victorias del elegido en su condición) y (derrotas del rival en la suya).
       · HA −1.0 / −1.5 → además, el elegido gana por 2+ goles en ≥ 45 % de sus partidos (tabla «diferencia de goles»).
+      · Ambos marcan: NO → media de (% del local en casa en que alguno no marca) y (lo mismo del visitante fuera).
+      · Más de 1.5 tarjetas 1ª parte → % de partidos de cada equipo con 2+ tarjetas antes del descanso;
+        si FCStats no lo da por mitades, pídelo o NO PICK (nunca lo estimes).
    B) COHERENCIA: la temporada completa, el split casa/fuera y los goles esperados (xG) del partido apuntan igual.
       · Más de 2.5 → xG total ≥ 2.6 · Menos de 2.5 → xG total ≤ 2.3 · Menos de 3.5 → xG total ≤ 3.2
       · HA −1.0 o más → diferencia de xG ≥ 1.0 a favor del elegido.
+      · Ambos marcan: NO → xG de al menos un equipo ≤ 1.0.
+      · Tarjetas 1ª parte → el árbitro saca más tarjetas que la media de la liga (si no hay dato del árbitro → NO PICK).
       Si una fuente contradice a otra → 🟤 NO PICK.
    C) BAJAS: no falta en contra del pick el goleador principal, el portero titular ni 2+ titulares de la línea clave
       (defensa si apuestas a que encaja poco, ataque si apuestas a que marca).
    El H2H NO cuenta (es ruido): no da ni quita.
-   REVISIÓN COMPLETA (obligatoria, la hace Claude, no Israel): en CADA partido revisa TODOS los mercados del núcleo
-   y LOS DOS LADOS de cada uno (Más y Menos en goles; local y visitante en DNB y en cada línea de HA de −1.5 a +1.5).
+   REVISIÓN COMPLETA (obligatoria, la hace Claude, no Israel): en CADA partido revisa TODOS los mercados con dinero
+   y LOS DOS LADOS de cada uno (Más y Menos en goles; local y visitante en DNB y en cada línea de HA de −1.5 a +1.5;
+   ambos marcan NO; tarjetas 1ª parte si hay datos).
    Además, si los datos dan ≥ 80 % a un HA ±2.5 («gana por 3+ / no gana por 3+») con cuota 1.70–2.10,
    avísalo como 🧪 PRUEBA a 0 € (fuera del método hasta los 30 picks).
 
